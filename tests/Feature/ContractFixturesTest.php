@@ -131,9 +131,11 @@ it('matches the schema contract fixture', function (): void {
 
 it('matches the timezone contract fixture', function (): void {
     // A stable sample: zones every tz release has carried for years, and the shapes PHP refuses.
+    // Backward-compatibility links (US/Eastern, Asia/Calcutta) are left out: whether PHP lists
+    // them depends on the timezone database the build ships.
     $valid = ['UTC', 'Europe/Bratislava', 'Europe/London', 'America/New_York', 'America/Santiago', 'America/St_Johns',
         'America/Havana', 'Australia/Lord_Howe', 'Asia/Kathmandu', 'Pacific/Apia', 'Pacific/Chatham', 'Asia/Kolkata',
-        'Africa/Casablanca', 'America/Argentina/Buenos_Aires', 'Etc/GMT+2', 'US/Eastern', 'Asia/Calcutta', 'GMT'];
+        'Africa/Casablanca', 'America/Argentina/Buenos_Aires', 'Etc/GMT+2', 'GMT'];
     $invalid = ['', 'europe/bratislava', 'EUROPE/BRATISLAVA', '+02:00', '-05:00', 'UTC+2', 'Mars/Olympus', 'Europe/',
         'Europe/Bratislava ', ' UTC', 'CET-1CEST,M3.5.0,M10.5.0/3', 'Z', 'local'];
 
