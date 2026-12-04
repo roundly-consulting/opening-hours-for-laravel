@@ -1,0 +1,3614 @@
+{
+    "canonical": [
+        {
+            "input": "{\"week\":{\"monday\":[\"09:00-12:00\",\"13:00-17:00\"],\"friday\":\"08:00-15:00\"}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "12:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                },
+                                {
+                                    "from": "13:00",
+                                    "to": "17:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [
+                                {
+                                    "from": "08:00",
+                                    "to": "15:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"week\":{\"monday\":[\"09:00-12:00\",\"11:00-13:00\"]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "12:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                },
+                                {
+                                    "from": "11:00",
+                                    "to": "13:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "overlap",
+                    "path": "week.monday.1",
+                    "params": {
+                        "value": "11:00–13:00",
+                        "other": "week.monday.0",
+                        "other_value": "09:00–12:00"
+                    },
+                    "en": "Monday, range 2 (11:00–13:00) overlaps Monday, range 1 (09:00–12:00).",
+                    "sk": "Pondelok, 2. interval (11:00–13:00): prekrýva sa s iným intervalom – Pondelok, 1. interval (09:00–12:00)."
+                }
+            ],
+            "messages": {
+                "hours.week.monday.1": [
+                    "Monday, range 2 (11:00–13:00) overlaps Monday, range 1 (09:00–12:00)."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"sunday\":[\"22:00-03:00\"],\"monday\":[\"02:00-04:00\"]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "02:00",
+                                    "to": "04:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": [
+                                {
+                                    "from": "22:00",
+                                    "to": "03:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ]
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "overlap",
+                    "path": "week.sunday.0",
+                    "params": {
+                        "value": "22:00–03:00",
+                        "other": "week.monday.0",
+                        "other_value": "02:00–04:00"
+                    },
+                    "en": "Sunday, range 1 (22:00–03:00) overlaps Monday, range 1 (02:00–04:00).",
+                    "sk": "Nedeľa, 1. interval (22:00–03:00): prekrýva sa s iným intervalom – Pondelok, 1. interval (02:00–04:00)."
+                }
+            ],
+            "messages": {
+                "hours.week.sunday.0": [
+                    "Sunday, range 1 (22:00–03:00) overlaps Monday, range 1 (02:00–04:00)."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"funday\":[\"09:00-12:00\"],\"0\":[\"09:00-10:00\"],\"7\":[\"09:00-10:00\"],\"Mon\":[\"10:00-11:00\"]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "10:00",
+                                    "to": "11:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "10:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ]
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "unknown_weekday",
+                    "path": "week.funday",
+                    "params": {
+                        "value": "funday"
+                    },
+                    "en": "Weekly hours: “funday” is not a weekday; use monday to sunday.",
+                    "sk": "Týždenné hodiny: „funday“ nie je deň v týždni; použite monday až sunday."
+                },
+                {
+                    "code": "unknown_weekday",
+                    "path": "week.0",
+                    "params": {
+                        "value": "0"
+                    },
+                    "en": "Weekly hours: “0” is not a weekday; use monday to sunday.",
+                    "sk": "Týždenné hodiny: „0“ nie je deň v týždni; použite monday až sunday."
+                }
+            ],
+            "messages": {
+                "hours.week.funday": [
+                    "Weekly hours: “funday” is not a weekday; use monday to sunday."
+                ],
+                "hours.week.0": [
+                    "Weekly hours: “0” is not a weekday; use monday to sunday."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"monday\":[\"9:00-12:00\",\"24:00-01:00\",\"12:00-12:00\",\"25:00-26:00\",\"10:00 – 11:30\"]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "10:00",
+                                    "to": "11:30",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_time",
+                    "path": "week.monday.0",
+                    "params": {
+                        "value": "9:00"
+                    },
+                    "en": "Monday, range 1: “9:00” is not a valid time; use HH:MM between 00:00 and 24:00.",
+                    "sk": "Pondelok, 1. interval: „9:00“ nie je platný čas; použite HH:MM od 00:00 do 24:00."
+                },
+                {
+                    "code": "start_at_24",
+                    "path": "week.monday.1",
+                    "params": [],
+                    "en": "Monday, range 2: a range cannot start at 24:00; use 00:00 of the next day.",
+                    "sk": "Pondelok, 2. interval: interval nemôže začínať o 24:00; použite 00:00 nasledujúceho dňa."
+                },
+                {
+                    "code": "empty_range",
+                    "path": "week.monday.2",
+                    "params": {
+                        "value": "12:00-12:00"
+                    },
+                    "en": "Monday, range 3: 12:00-12:00 is empty; it starts and ends at the same time.",
+                    "sk": "Pondelok, 3. interval: 12:00-12:00 je prázdny interval; začína a končí v rovnakom čase."
+                },
+                {
+                    "code": "invalid_time",
+                    "path": "week.monday.3",
+                    "params": {
+                        "value": "25:00"
+                    },
+                    "en": "Monday, range 4: “25:00” is not a valid time; use HH:MM between 00:00 and 24:00.",
+                    "sk": "Pondelok, 4. interval: „25:00“ nie je platný čas; použite HH:MM od 00:00 do 24:00."
+                }
+            ],
+            "messages": {
+                "hours.week.monday.0": [
+                    "Monday, range 1: “9:00” is not a valid time; use HH:MM between 00:00 and 24:00."
+                ],
+                "hours.week.monday.1": [
+                    "Monday, range 2: a range cannot start at 24:00; use 00:00 of the next day."
+                ],
+                "hours.week.monday.2": [
+                    "Monday, range 3: 12:00-12:00 is empty; it starts and ends at the same time."
+                ],
+                "hours.week.monday.3": [
+                    "Monday, range 4: “25:00” is not a valid time; use HH:MM between 00:00 and 24:00."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"monday\":[{\"from\":\"09:00\",\"to\":\"12:00\",\"label\":\"Morning\",\"capacity\":2,\"meta\":{\"room\":\"A\"}},{\"from\":\"13:00\"},{\"from\":\"14:00\",\"to\":\"15:00\",\"capacity\":0},{\"from\":\"16:00\",\"to\":\"17:00\",\"capacity\":2.5}]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "12:00",
+                                    "label": "Morning",
+                                    "capacity": 2,
+                                    "meta": {
+                                        "room": "A"
+                                    }
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "week.monday.1.to",
+                    "params": [],
+                    "en": "Monday, range 2 (end time): missing or not in the expected format.",
+                    "sk": "Pondelok, 2. interval (čas konca): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_capacity",
+                    "path": "week.monday.2.capacity",
+                    "params": {
+                        "min": 1,
+                        "max": 1000
+                    },
+                    "en": "Monday, range 3 (capacity): must be a whole number between 1 and 1000.",
+                    "sk": "Pondelok, 3. interval (kapacita): musí byť celé číslo od 1 do 1000."
+                },
+                {
+                    "code": "invalid_capacity",
+                    "path": "week.monday.3.capacity",
+                    "params": {
+                        "min": 1,
+                        "max": 1000
+                    },
+                    "en": "Monday, range 4 (capacity): must be a whole number between 1 and 1000.",
+                    "sk": "Pondelok, 4. interval (kapacita): musí byť celé číslo od 1 do 1000."
+                }
+            ],
+            "messages": {
+                "hours.week.monday.1.to": [
+                    "Monday, range 2 (end time): missing or not in the expected format."
+                ],
+                "hours.week.monday.2.capacity": [
+                    "Monday, range 3 (capacity): must be a whole number between 1 and 1000."
+                ],
+                "hours.week.monday.3.capacity": [
+                    "Monday, range 4 (capacity): must be a whole number between 1 and 1000."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"monday\":[42,null,{\"to\":\"10:00\"}],\"tuesday\":12,\"wednesday\":null}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "week.monday.0",
+                    "params": [],
+                    "en": "Monday, range 1: missing or not in the expected format.",
+                    "sk": "Pondelok, 1. interval: chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "week.monday.1",
+                    "params": [],
+                    "en": "Monday, range 2: missing or not in the expected format.",
+                    "sk": "Pondelok, 2. interval: chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "week.monday.2.from",
+                    "params": [],
+                    "en": "Monday, range 3 (start time): missing or not in the expected format.",
+                    "sk": "Pondelok, 3. interval (čas začiatku): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "week.tuesday",
+                    "params": [],
+                    "en": "Tuesday: missing or not in the expected format.",
+                    "sk": "Utorok: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.week.monday.0": [
+                    "Monday, range 1: missing or not in the expected format."
+                ],
+                "hours.week.monday.1": [
+                    "Monday, range 2: missing or not in the expected format."
+                ],
+                "hours.week.monday.2.from": [
+                    "Monday, range 3 (start time): missing or not in the expected format."
+                ],
+                "hours.week.tuesday": [
+                    "Tuesday: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":\"monday\"}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "week",
+                    "params": [],
+                    "en": "Weekly hours: missing or not in the expected format.",
+                    "sk": "Týždenné hodiny: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.week": [
+                    "Weekly hours: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"timezone\":\"Mars/Olympus\"}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_timezone",
+                    "path": "timezone",
+                    "params": {
+                        "value": "Mars/Olympus"
+                    },
+                    "en": "Time zone: “Mars/Olympus” is not a valid IANA time zone (e.g. Europe/Bratislava).",
+                    "sk": "Časové pásmo: „Mars/Olympus“ nie je platné časové pásmo IANA (napr. Europe/Bratislava)."
+                }
+            ],
+            "messages": {
+                "hours.timezone": [
+                    "Time zone: “Mars/Olympus” is not a valid IANA time zone (e.g. Europe/Bratislava)."
+                ]
+            }
+        },
+        {
+            "input": "{\"timezone\":\"+02:00\",\"label\":12,\"meta\":\"x\"}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_timezone",
+                    "path": "timezone",
+                    "params": {
+                        "value": "+02:00"
+                    },
+                    "en": "Time zone: “+02:00” is not a valid IANA time zone (e.g. Europe/Bratislava).",
+                    "sk": "Časové pásmo: „+02:00“ nie je platné časové pásmo IANA (napr. Europe/Bratislava)."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "label",
+                    "params": [],
+                    "en": "Label: missing or not in the expected format.",
+                    "sk": "Popis: chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "meta",
+                    "params": [],
+                    "en": "Metadata: missing or not in the expected format.",
+                    "sk": "Metadáta: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.timezone": [
+                    "Time zone: “+02:00” is not a valid IANA time zone (e.g. Europe/Bratislava)."
+                ],
+                "hours.label": [
+                    "Label: missing or not in the expected format."
+                ],
+                "hours.meta": [
+                    "Metadata: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"timezone\":5}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_timezone",
+                    "path": "timezone",
+                    "params": {
+                        "value": "5"
+                    },
+                    "en": "Time zone: “5” is not a valid IANA time zone (e.g. Europe/Bratislava).",
+                    "sk": "Časové pásmo: „5“ nie je platné časové pásmo IANA (napr. Europe/Bratislava)."
+                }
+            ],
+            "messages": {
+                "hours.timezone": [
+                    "Time zone: “5” is not a valid IANA time zone (e.g. Europe/Bratislava)."
+                ]
+            }
+        },
+        {
+            "input": "{\"label\":\"Clinic\",\"meta\":{\"a\":1,\"b\":[1,2]},\"timezone\":\"Europe/Bratislava\",\"week\":{\"saturday\":[\"22:00-02:00\"]}}",
+            "valid": true,
+            "data": {
+                "timezone": "Europe/Bratislava",
+                "label": "Clinic",
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [
+                                {
+                                    "from": "22:00",
+                                    "to": "02:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                }
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"schedules\":[{\"week\":{\"monday\":[\"09:00-17:00\"]}},{\"week\":{\"tuesday\":[\"09:00-17:00\"]}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "17:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "17:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "duplicate_base_schedule",
+                    "path": "schedules.1",
+                    "params": [],
+                    "en": "Schedule 2: has no validity period, but another schedule already has none; only one schedule can apply all year.",
+                    "sk": "Rozvrh 2: nemá obdobie platnosti, no iný rozvrh už takýto je; celoročne môže platiť iba jeden rozvrh."
+                }
+            ],
+            "messages": {
+                "hours.schedules.1": [
+                    "Schedule 2: has no validity period, but another schedule already has none; only one schedule can apply all year."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"2026-06-01\",\"until\":\"2026-08-31\"},\"priority\":1,\"week\":{\"monday\":[\"08:00-12:00\"]}},{\"window\":{\"from\":\"2026-07-01\",\"until\":\"2026-09-30\"},\"priority\":1,\"week\":{\"monday\":[\"08:00-12:00\"]}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 1,
+                        "window": {
+                            "from": "2026-06-01",
+                            "until": "2026-08-31",
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "08:00",
+                                    "to": "12:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 1,
+                        "window": {
+                            "from": "2026-07-01",
+                            "until": "2026-09-30",
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "08:00",
+                                    "to": "12:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "ambiguous_schedule_window",
+                    "path": "schedules.1",
+                    "params": {
+                        "other": "schedules.0"
+                    },
+                    "en": "Schedule 2: its validity period overlaps Schedule 1, which has the same priority; give one of them a higher priority.",
+                    "sk": "Rozvrh 2: obdobie platnosti sa prekrýva s iným rozvrhom s rovnakou prioritou (Rozvrh 1); jednému z nich dajte vyššiu prioritu."
+                }
+            ],
+            "messages": {
+                "hours.schedules.1": [
+                    "Schedule 2: its validity period overlaps Schedule 1, which has the same priority; give one of them a higher priority."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"06-01\",\"until\":\"08-31\"},\"priority\":1},{\"window\":{\"from\":\"2026-07-01\",\"until\":\"2026-09-30\"},\"priority\":1}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 1,
+                        "window": {
+                            "from": "06-01",
+                            "until": "08-31",
+                            "recurrence": "yearly"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 1,
+                        "window": {
+                            "from": "2026-07-01",
+                            "until": "2026-09-30",
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "ambiguous_schedule_window",
+                    "path": "schedules.1",
+                    "params": {
+                        "other": "schedules.0"
+                    },
+                    "en": "Schedule 2: its validity period overlaps Schedule 1, which has the same priority; give one of them a higher priority.",
+                    "sk": "Rozvrh 2: obdobie platnosti sa prekrýva s iným rozvrhom s rovnakou prioritou (Rozvrh 1); jednému z nich dajte vyššiu prioritu."
+                }
+            ],
+            "messages": {
+                "hours.schedules.1": [
+                    "Schedule 2: its validity period overlaps Schedule 1, which has the same priority; give one of them a higher priority."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"02-29\",\"until\":\"02-29\"}},{\"window\":{\"from\":\"2027-01-01\",\"until\":\"2027-12-31\"}}]}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": "02-29",
+                            "until": "02-29",
+                            "recurrence": "yearly"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": "2027-01-01",
+                            "until": "2027-12-31",
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"02-29\",\"until\":\"02-29\"}},{\"window\":{\"from\":\"2028-01-01\",\"until\":\"2028-12-31\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": "02-29",
+                            "until": "02-29",
+                            "recurrence": "yearly"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": "2028-01-01",
+                            "until": "2028-12-31",
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "ambiguous_schedule_window",
+                    "path": "schedules.1",
+                    "params": {
+                        "other": "schedules.0"
+                    },
+                    "en": "Schedule 2: its validity period overlaps Schedule 1, which has the same priority; give one of them a higher priority.",
+                    "sk": "Rozvrh 2: obdobie platnosti sa prekrýva s iným rozvrhom s rovnakou prioritou (Rozvrh 1); jednému z nich dajte vyššiu prioritu."
+                }
+            ],
+            "messages": {
+                "hours.schedules.1": [
+                    "Schedule 2: its validity period overlaps Schedule 1, which has the same priority; give one of them a higher priority."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"2026-08-31\",\"until\":\"2026-06-01\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "window_inverted",
+                    "path": "schedules.0.window",
+                    "params": {
+                        "from": "2026-08-31",
+                        "until": "2026-06-01"
+                    },
+                    "en": "Schedule 1 (validity period): ends (2026-06-01) before it starts (2026-08-31).",
+                    "sk": "Rozvrh 1 (obdobie platnosti): končí (2026-06-01) skôr, ako začína (2026-08-31)."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window": [
+                    "Schedule 1 (validity period): ends (2026-06-01) before it starts (2026-08-31)."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"2026-06-01\",\"until\":\"08-31\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "recurrence_mismatch",
+                    "path": "schedules.0.window",
+                    "params": [],
+                    "en": "Schedule 1 (validity period): one-off and yearly dates are mixed; use YYYY-MM-DD for one-off and MM-DD for yearly dates.",
+                    "sk": "Rozvrh 1 (obdobie platnosti): mieša jednorazové a každoročné dátumy; pre jednorazové použite RRRR-MM-DD, pre každoročné MM-DD."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window": [
+                    "Schedule 1 (validity period): one-off and yearly dates are mixed; use YYYY-MM-DD for one-off and MM-DD for yearly dates."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"06-01\",\"until\":\"08-31\",\"recurrence\":\"none\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "recurrence_mismatch",
+                    "path": "schedules.0.window.recurrence",
+                    "params": [],
+                    "en": "Schedule 1 (recurrence): one-off and yearly dates are mixed; use YYYY-MM-DD for one-off and MM-DD for yearly dates.",
+                    "sk": "Rozvrh 1 (opakovanie): mieša jednorazové a každoročné dátumy; pre jednorazové použite RRRR-MM-DD, pre každoročné MM-DD."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window.recurrence": [
+                    "Schedule 1 (recurrence): one-off and yearly dates are mixed; use YYYY-MM-DD for one-off and MM-DD for yearly dates."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"recurrence\":\"yearly\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "yearly_window_unbounded",
+                    "path": "schedules.0.window",
+                    "params": [],
+                    "en": "Schedule 1 (validity period): a yearly period needs both a start and an end date.",
+                    "sk": "Rozvrh 1 (obdobie platnosti): každoročné obdobie potrebuje dátum začiatku aj konca."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window": [
+                    "Schedule 1 (validity period): a yearly period needs both a start and an end date."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"recurrence\":\"weekly\",\"from\":\"06-01\",\"until\":\"08-31\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules.0.window.recurrence",
+                    "params": [],
+                    "en": "Schedule 1 (recurrence): missing or not in the expected format.",
+                    "sk": "Rozvrh 1 (opakovanie): chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window.recurrence": [
+                    "Schedule 1 (recurrence): missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"06-01\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "yearly_window_unbounded",
+                    "path": "schedules.0.window",
+                    "params": [],
+                    "en": "Schedule 1 (validity period): a yearly period needs both a start and an end date.",
+                    "sk": "Rozvrh 1 (obdobie platnosti): každoročné obdobie potrebuje dátum začiatku aj konca."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window": [
+                    "Schedule 1 (validity period): a yearly period needs both a start and an end date."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"2026-06-01\"}},{\"window\":{\"until\":\"2026-05-31\"}}]}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": "2026-06-01",
+                            "until": null,
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": null,
+                            "until": "2026-05-31",
+                            "recurrence": "none"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":null,\"until\":null}},{\"window\":{}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "duplicate_base_schedule",
+                    "path": "schedules.1",
+                    "params": [],
+                    "en": "Schedule 2: has no validity period, but another schedule already has none; only one schedule can apply all year.",
+                    "sk": "Rozvrh 2: nemá obdobie platnosti, no iný rozvrh už takýto je; celoročne môže platiť iba jeden rozvrh."
+                }
+            ],
+            "messages": {
+                "hours.schedules.1": [
+                    "Schedule 2: has no validity period, but another schedule already has none; only one schedule can apply all year."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":\"summer\"},{\"priority\":2000},{\"priority\":\"high\"},{\"id\":0},{\"id\":\"7\"},{\"week\":[]},\"x\"]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules.0.window",
+                    "params": [],
+                    "en": "Schedule 1 (validity period): missing or not in the expected format.",
+                    "sk": "Rozvrh 1 (obdobie platnosti): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_priority",
+                    "path": "schedules.1.priority",
+                    "params": {
+                        "min": -1000,
+                        "max": 1000
+                    },
+                    "en": "Schedule 2 (priority): must be a whole number between -1000 and 1000.",
+                    "sk": "Rozvrh 2 (priorita): musí byť celé číslo od -1000 do 1000."
+                },
+                {
+                    "code": "invalid_priority",
+                    "path": "schedules.2.priority",
+                    "params": {
+                        "min": -1000,
+                        "max": 1000
+                    },
+                    "en": "Schedule 3 (priority): must be a whole number between -1000 and 1000.",
+                    "sk": "Rozvrh 3 (priorita): musí byť celé číslo od -1000 do 1000."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules.3.id",
+                    "params": [],
+                    "en": "Schedule 4 (ID): missing or not in the expected format.",
+                    "sk": "Rozvrh 4 (ID): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules.4.id",
+                    "params": [],
+                    "en": "Schedule 5 (ID): missing or not in the expected format.",
+                    "sk": "Rozvrh 5 (ID): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules.6",
+                    "params": [],
+                    "en": "Schedule 7: missing or not in the expected format.",
+                    "sk": "Rozvrh 7: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window": [
+                    "Schedule 1 (validity period): missing or not in the expected format."
+                ],
+                "hours.schedules.1.priority": [
+                    "Schedule 2 (priority): must be a whole number between -1000 and 1000."
+                ],
+                "hours.schedules.2.priority": [
+                    "Schedule 3 (priority): must be a whole number between -1000 and 1000."
+                ],
+                "hours.schedules.3.id": [
+                    "Schedule 4 (ID): missing or not in the expected format."
+                ],
+                "hours.schedules.4.id": [
+                    "Schedule 5 (ID): missing or not in the expected format."
+                ],
+                "hours.schedules.6": [
+                    "Schedule 7: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"id\":5,\"week\":{\"monday\":[\"09:00-10:00\"]}},{\"id\":5,\"window\":{\"from\":\"06-01\",\"until\":\"08-31\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": 5,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "10:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    },
+                    {
+                        "id": 5,
+                        "label": null,
+                        "priority": 0,
+                        "window": {
+                            "from": "06-01",
+                            "until": "08-31",
+                            "recurrence": "yearly"
+                        },
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "duplicate_id",
+                    "path": "schedules.1.id",
+                    "params": {
+                        "id": 5
+                    },
+                    "en": "Schedule 2 (ID): ID 5 is used more than once.",
+                    "sk": "Rozvrh 2 (ID): ID 5 je použité viackrát."
+                }
+            ],
+            "messages": {
+                "hours.schedules.1.id": [
+                    "Schedule 2 (ID): ID 5 is used more than once."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"13-01\",\"until\":\"02-30\"}},{\"window\":{\"from\":\"2026-02-30\",\"until\":\"2026-03-01\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_month_day",
+                    "path": "schedules.0.window.from",
+                    "params": {
+                        "value": "13-01"
+                    },
+                    "en": "Schedule 1 (valid from): “13-01” is not a real day of the year; use MM-DD.",
+                    "sk": "Rozvrh 1 (platnosť od): „13-01“ nie je skutočný deň v roku; použite MM-DD."
+                },
+                {
+                    "code": "invalid_month_day",
+                    "path": "schedules.0.window.until",
+                    "params": {
+                        "value": "02-30"
+                    },
+                    "en": "Schedule 1 (valid until): “02-30” is not a real day of the year; use MM-DD.",
+                    "sk": "Rozvrh 1 (platnosť do): „02-30“ nie je skutočný deň v roku; použite MM-DD."
+                },
+                {
+                    "code": "invalid_date",
+                    "path": "schedules.1.window.from",
+                    "params": {
+                        "value": "2026-02-30"
+                    },
+                    "en": "Schedule 2 (valid from): “2026-02-30” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Rozvrh 2 (platnosť od): „2026-02-30“ nie je skutočný dátum; použite RRRR-MM-DD."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window.from": [
+                    "Schedule 1 (valid from): “13-01” is not a real day of the year; use MM-DD."
+                ],
+                "hours.schedules.0.window.until": [
+                    "Schedule 1 (valid until): “02-30” is not a real day of the year; use MM-DD."
+                ],
+                "hours.schedules.1.window.from": [
+                    "Schedule 2 (valid from): “2026-02-30” is not a real date; use YYYY-MM-DD."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":1,\"until\":true}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_date",
+                    "path": "schedules.0.window.from",
+                    "params": {
+                        "value": "1"
+                    },
+                    "en": "Schedule 1 (valid from): “1” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Rozvrh 1 (platnosť od): „1“ nie je skutočný dátum; použite RRRR-MM-DD."
+                },
+                {
+                    "code": "invalid_date",
+                    "path": "schedules.0.window.until",
+                    "params": {
+                        "value": "1"
+                    },
+                    "en": "Schedule 1 (valid until): “1” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Rozvrh 1 (platnosť do): „1“ nie je skutočný dátum; použite RRRR-MM-DD."
+                }
+            ],
+            "messages": {
+                "hours.schedules.0.window.from": [
+                    "Schedule 1 (valid from): “1” is not a real date; use YYYY-MM-DD."
+                ],
+                "hours.schedules.0.window.until": [
+                    "Schedule 1 (valid until): “1” is not a real date; use YYYY-MM-DD."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":{\"a\":{\"week\":{\"monday\":[\"09:00-17:00\"]}},\"b\":{\"label\":7}}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "17:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules.b.label",
+                    "params": [],
+                    "en": "schedules.b.label: missing or not in the expected format.",
+                    "sk": "schedules.b.label: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.schedules.b.label": [
+                    "schedules.b.label: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":\"nope\",\"exceptions\":\"nope\"}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "schedules",
+                    "params": [],
+                    "en": "Schedules: missing or not in the expected format.",
+                    "sk": "Rozvrhy: chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions",
+                    "params": [],
+                    "en": "Exceptions: missing or not in the expected format.",
+                    "sk": "Výnimky: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.schedules": [
+                    "Schedules: missing or not in the expected format."
+                ],
+                "hours.exceptions": [
+                    "Exceptions: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-12-24\"},{\"date\":\"2026-12-24\",\"label\":\"Again\"}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": "Again",
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "duplicate_exception",
+                    "path": "exceptions.1",
+                    "params": {
+                        "when": "2026-12-24",
+                        "other": "exceptions.0"
+                    },
+                    "en": "Exception 2 (2026-12-24) has the same dates as Exception 1.",
+                    "sk": "Výnimka 2 (2026-12-24): rovnaké dátumy už má iná výnimka (Výnimka 1)."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.1": [
+                    "Exception 2 (2026-12-24) has the same dates as Exception 1."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"from\":\"2026-12-20\",\"until\":\"2026-12-26\"},{\"from\":\"2026-12-24\",\"until\":\"2026-12-30\"}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-20",
+                        "until": "2026-12-26",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-30",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "ambiguous_exception",
+                    "path": "exceptions.1",
+                    "params": {
+                        "when": "2026-12-24 – 2026-12-30",
+                        "other": "exceptions.0"
+                    },
+                    "en": "Exception 2 (2026-12-24 – 2026-12-30) overlaps Exception 1, which covers the same number of days, so neither can take precedence.",
+                    "sk": "Výnimka 2 (2026-12-24 – 2026-12-30): prekrýva sa s inou výnimkou rovnakej dĺžky (Výnimka 1), preto nemôže mať ani jedna prednosť."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.1": [
+                    "Exception 2 (2026-12-24 – 2026-12-30) overlaps Exception 1, which covers the same number of days, so neither can take precedence."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"from\":\"2026-12-20\",\"until\":\"2026-12-26\"},{\"from\":\"2026-12-24\",\"until\":\"2026-12-25\"}]}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-20",
+                        "until": "2026-12-26",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-25",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"12-25\"},{\"date\":\"12-25\"},{\"from\":\"12-24\",\"until\":\"01-02\"},{\"from\":\"12-30\",\"until\":\"01-07\"}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "12-25",
+                        "until": "12-25",
+                        "recurrence": "yearly",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "12-25",
+                        "until": "12-25",
+                        "recurrence": "yearly",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "12-24",
+                        "until": "01-02",
+                        "recurrence": "yearly",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "12-30",
+                        "until": "01-07",
+                        "recurrence": "yearly",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "duplicate_exception",
+                    "path": "exceptions.1",
+                    "params": {
+                        "when": "12-25",
+                        "other": "exceptions.0"
+                    },
+                    "en": "Exception 2 (12-25) has the same dates as Exception 1.",
+                    "sk": "Výnimka 2 (12-25): rovnaké dátumy už má iná výnimka (Výnimka 1)."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.1": [
+                    "Exception 2 (12-25) has the same dates as Exception 1."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-12-24\",\"from\":\"2026-12-24\"},{\"until\":\"2026-12-24\"},{\"label\":\"none\"},{\"from\":\"2026-12-24\",\"until\":\"2026-12-20\"}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.0.date",
+                    "params": [],
+                    "en": "Exception 1 (date): missing or not in the expected format.",
+                    "sk": "Výnimka 1 (dátum): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.1.from",
+                    "params": [],
+                    "en": "Exception 2 (start date): missing or not in the expected format.",
+                    "sk": "Výnimka 2 (dátum začiatku): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.2.date",
+                    "params": [],
+                    "en": "Exception 3 (date): missing or not in the expected format.",
+                    "sk": "Výnimka 3 (dátum): chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "window_inverted",
+                    "path": "exceptions.3",
+                    "params": {
+                        "from": "2026-12-24",
+                        "until": "2026-12-20"
+                    },
+                    "en": "Exception 4: ends (2026-12-20) before it starts (2026-12-24).",
+                    "sk": "Výnimka 4: končí (2026-12-20) skôr, ako začína (2026-12-24)."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.0.date": [
+                    "Exception 1 (date): missing or not in the expected format."
+                ],
+                "hours.exceptions.1.from": [
+                    "Exception 2 (start date): missing or not in the expected format."
+                ],
+                "hours.exceptions.2.date": [
+                    "Exception 3 (date): missing or not in the expected format."
+                ],
+                "hours.exceptions.3": [
+                    "Exception 4: ends (2026-12-20) before it starts (2026-12-24)."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-13-01\"},{\"date\":\"1899-12-31\"},{\"date\":\"2201-01-01\"},{\"date\":\"02-30\"},{\"date\":\"2026-12-24\",\"recurrence\":\"yearly\"},{\"date\":\"12-24\",\"recurrence\":\"bogus\"}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_date",
+                    "path": "exceptions.0.date",
+                    "params": {
+                        "value": "2026-13-01"
+                    },
+                    "en": "Exception 1 (date): “2026-13-01” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Výnimka 1 (dátum): „2026-13-01“ nie je skutočný dátum; použite RRRR-MM-DD."
+                },
+                {
+                    "code": "invalid_date",
+                    "path": "exceptions.1.date",
+                    "params": {
+                        "value": "1899-12-31"
+                    },
+                    "en": "Exception 2 (date): “1899-12-31” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Výnimka 2 (dátum): „1899-12-31“ nie je skutočný dátum; použite RRRR-MM-DD."
+                },
+                {
+                    "code": "invalid_date",
+                    "path": "exceptions.2.date",
+                    "params": {
+                        "value": "2201-01-01"
+                    },
+                    "en": "Exception 3 (date): “2201-01-01” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Výnimka 3 (dátum): „2201-01-01“ nie je skutočný dátum; použite RRRR-MM-DD."
+                },
+                {
+                    "code": "invalid_month_day",
+                    "path": "exceptions.3.date",
+                    "params": {
+                        "value": "02-30"
+                    },
+                    "en": "Exception 4 (date): “02-30” is not a real day of the year; use MM-DD.",
+                    "sk": "Výnimka 4 (dátum): „02-30“ nie je skutočný deň v roku; použite MM-DD."
+                },
+                {
+                    "code": "recurrence_mismatch",
+                    "path": "exceptions.4.recurrence",
+                    "params": [],
+                    "en": "Exception 5 (recurrence): one-off and yearly dates are mixed; use YYYY-MM-DD for one-off and MM-DD for yearly dates.",
+                    "sk": "Výnimka 5 (opakovanie): mieša jednorazové a každoročné dátumy; pre jednorazové použite RRRR-MM-DD, pre každoročné MM-DD."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.5.recurrence",
+                    "params": [],
+                    "en": "Exception 6 (recurrence): missing or not in the expected format.",
+                    "sk": "Výnimka 6 (opakovanie): chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.0.date": [
+                    "Exception 1 (date): “2026-13-01” is not a real date; use YYYY-MM-DD."
+                ],
+                "hours.exceptions.1.date": [
+                    "Exception 2 (date): “1899-12-31” is not a real date; use YYYY-MM-DD."
+                ],
+                "hours.exceptions.2.date": [
+                    "Exception 3 (date): “2201-01-01” is not a real date; use YYYY-MM-DD."
+                ],
+                "hours.exceptions.3.date": [
+                    "Exception 4 (date): “02-30” is not a real day of the year; use MM-DD."
+                ],
+                "hours.exceptions.4.recurrence": [
+                    "Exception 5 (recurrence): one-off and yearly dates are mixed; use YYYY-MM-DD for one-off and MM-DD for yearly dates."
+                ],
+                "hours.exceptions.5.recurrence": [
+                    "Exception 6 (recurrence): missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-12-24\",\"ranges\":[\"10:00-12:00\",\"11:00-13:00\",\"22:00-02:00\",\"01:00-03:00\"]}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "10:00",
+                                "to": "12:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            },
+                            {
+                                "from": "11:00",
+                                "to": "13:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            },
+                            {
+                                "from": "22:00",
+                                "to": "02:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            },
+                            {
+                                "from": "01:00",
+                                "to": "03:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            }
+                        ],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "overlap",
+                    "path": "exceptions.0.ranges.1",
+                    "params": {
+                        "value": "11:00–13:00",
+                        "other": "exceptions.0.ranges.0",
+                        "other_value": "10:00–12:00"
+                    },
+                    "en": "Exception 1, range 2 (11:00–13:00) overlaps Exception 1, range 1 (10:00–12:00).",
+                    "sk": "Výnimka 1, 2. interval (11:00–13:00): prekrýva sa s iným intervalom – Výnimka 1, 1. interval (10:00–12:00)."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.0.ranges.1": [
+                    "Exception 1, range 2 (11:00–13:00) overlaps Exception 1, range 1 (10:00–12:00)."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-12-24\",\"ranges\":\"10:00-12:00\"},{\"date\":\"2026-12-25\",\"ranges\":[{\"from\":\"10:00\",\"to\":\"12:00\",\"label\":\"Short\",\"capacity\":3}]}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-25",
+                        "until": "2026-12-25",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "10:00",
+                                "to": "12:00",
+                                "label": "Short",
+                                "capacity": 3,
+                                "meta": null
+                            }
+                        ],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.0.ranges",
+                    "params": [],
+                    "en": "Exception 1 (hours): missing or not in the expected format.",
+                    "sk": "Výnimka 1 (otváracie časy): chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.0.ranges": [
+                    "Exception 1 (hours): missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-12-24\",\"id\":3,\"label\":\"A\"},{\"date\":\"2026-12-25\",\"id\":3}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": 3,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": "A",
+                        "meta": null
+                    },
+                    {
+                        "id": 3,
+                        "from": "2026-12-25",
+                        "until": "2026-12-25",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "duplicate_id",
+                    "path": "exceptions.1.id",
+                    "params": {
+                        "id": 3
+                    },
+                    "en": "Exception 2 (ID): ID 3 is used more than once.",
+                    "sk": "Výnimka 2 (ID): ID 3 je použité viackrát."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.1.id": [
+                    "Exception 2 (ID): ID 3 is used more than once."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"from\":\"2026-12-24\",\"until\":\"2026-12-26\",\"meta\":{\"x\":\"y\"},\"label\":\"Xmas\"},{\"from\":\"2026-12-27\",\"recurrence\":\"none\"}]}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-26",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": "Xmas",
+                        "meta": {
+                            "x": "y"
+                        }
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-12-27",
+                        "until": "2026-12-27",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"exceptions\":[\"2026-12-24\", 5]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.0",
+                    "params": [],
+                    "en": "Exception 1: missing or not in the expected format.",
+                    "sk": "Výnimka 1: chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions.1",
+                    "params": [],
+                    "en": "Exception 2: missing or not in the expected format.",
+                    "sk": "Výnimka 2: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "messages": {
+                "hours.exceptions.0": [
+                    "Exception 1: missing or not in the expected format."
+                ],
+                "hours.exceptions.1": [
+                    "Exception 2: missing or not in the expected format."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"monday\":[{\"from\":\"09:00\",\"to\":\"10:00\",\"label\":\"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "10:00",
+                                    "label": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "label_too_long",
+                    "path": "week.monday.0.label",
+                    "params": {
+                        "max": 191
+                    },
+                    "en": "Monday, range 1 (label): may not be longer than 191 characters.",
+                    "sk": "Pondelok, 1. interval (popis): môže mať najviac 191 znakov."
+                }
+            ],
+            "messages": {
+                "hours.week.monday.0.label": [
+                    "Monday, range 1 (label): may not be longer than 191 characters."
+                ]
+            }
+        },
+        {
+            "input": "{\"label\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"meta\":{\"blob\":\"//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\"}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "schedules": [],
+                "exceptions": [],
+                "meta": {
+                    "blob": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"
+                }
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"meta\":{\"blob\":\"//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\"}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": {
+                    "blob": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"
+                }
+            },
+            "violations": [
+                {
+                    "code": "meta_too_large",
+                    "path": "meta",
+                    "params": {
+                        "max": 4096
+                    },
+                    "en": "Metadata: may not be larger than 4096 bytes.",
+                    "sk": "Metadáta: môže mať najviac 4096 bajtov."
+                }
+            ],
+            "messages": {
+                "hours.meta": [
+                    "Metadata: may not be larger than 4096 bytes."
+                ]
+            }
+        },
+        {
+            "input": "{\"meta\":{\"blob\":\"žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž\"}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": {
+                    "blob": "žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž"
+                }
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"meta\":[1,2,3],\"key\":\"clinic\",\"revision\":4,\"updated_at\":\"2026-01-01T00:00:00+00:00\",\"unknown\":true}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": [
+                    1,
+                    2,
+                    3
+                ]
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "{\"revision\":\"4\",\"week\":{\"monday\":[]}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [],
+            "messages": []
+        },
+        {
+            "input": "[]",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "timezone_required",
+                    "path": "timezone",
+                    "params": [],
+                    "en": "A time zone is required.",
+                    "sk": "Časové pásmo je povinné."
+                }
+            ],
+            "messages": {
+                "hours.timezone": [
+                    "A time zone is required."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"monday\":[\"00:00-24:00\"],\"tuesday\":[\"00:00-00:00\"],\"wednesday\":[\"12:00-00:00\"]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [
+                                {
+                                    "from": "12:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "empty_range",
+                    "path": "week.tuesday.0",
+                    "params": {
+                        "value": "00:00-00:00"
+                    },
+                    "en": "Tuesday, range 1: 00:00-00:00 is empty; it starts and ends at the same time.",
+                    "sk": "Utorok, 1. interval: 00:00-00:00 je prázdny interval; začína a končí v rovnakom čase."
+                }
+            ],
+            "messages": {
+                "hours.week.tuesday.0": [
+                    "Tuesday, range 1: 00:00-00:00 is empty; it starts and ends at the same time."
+                ]
+            }
+        },
+        {
+            "input": "{\"week\":{\"monday\":[\"00:00-00:30\",\"01:00-01:30\",\"02:00-02:30\",\"03:00-03:30\",\"04:00-04:30\",\"05:00-05:30\",\"06:00-06:30\",\"07:00-07:30\",\"08:00-08:30\",\"09:00-09:30\",\"10:00-10:30\",\"11:00-11:30\",\"12:00-12:30\"]}}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "limit_exceeded",
+                    "path": "week.monday",
+                    "params": {
+                        "limit": 12
+                    },
+                    "en": "Monday: at most 12 items are allowed.",
+                    "sk": "Pondelok: povolených je najviac 12 položiek."
+                }
+            ],
+            "messages": {
+                "hours.week.monday": [
+                    "Monday: at most 12 items are allowed."
+                ]
+            }
+        },
+        {
+            "input": "{\"schedules\":[{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}},{\"window\":{\"from\":\"06-01\",\"until\":\"06-02\"}}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "limit_exceeded",
+                    "path": "schedules",
+                    "params": {
+                        "limit": 20
+                    },
+                    "en": "Schedules: at most 20 items are allowed.",
+                    "sk": "Rozvrhy: povolených je najviac 20 položiek."
+                }
+            ],
+            "messages": {
+                "hours.schedules": [
+                    "Schedules: at most 20 items are allowed."
+                ]
+            }
+        },
+        {
+            "input": "{\"exceptions\":[{\"date\":\"2026-01-01\"},{\"date\":\"2026-01-02\"},{\"date\":\"2026-01-03\"},{\"date\":\"2026-01-04\"},{\"date\":\"2026-01-05\"},{\"date\":\"2026-01-06\"},{\"date\":\"2026-01-07\"},{\"date\":\"2026-01-08\"},{\"date\":\"2026-01-09\"},{\"date\":\"2026-01-10\"},{\"date\":\"2026-01-11\"},{\"date\":\"2026-01-12\"},{\"date\":\"2026-01-13\"},{\"date\":\"2026-01-14\"},{\"date\":\"2026-01-15\"},{\"date\":\"2026-01-16\"},{\"date\":\"2026-01-17\"},{\"date\":\"2026-01-18\"},{\"date\":\"2026-01-19\"},{\"date\":\"2026-01-20\"},{\"date\":\"2026-01-21\"},{\"date\":\"2026-01-22\"},{\"date\":\"2026-01-23\"},{\"date\":\"2026-01-24\"},{\"date\":\"2026-01-25\"},{\"date\":\"2026-01-26\"},{\"date\":\"2026-01-27\"},{\"date\":\"2026-01-28\"},{\"date\":\"2026-01-29\"},{\"date\":\"2026-01-30\"},{\"date\":\"2026-01-31\"},{\"date\":\"2026-02-01\"},{\"date\":\"2026-02-02\"},{\"date\":\"2026-02-03\"},{\"date\":\"2026-02-04\"},{\"date\":\"2026-02-05\"},{\"date\":\"2026-02-06\"},{\"date\":\"2026-02-07\"},{\"date\":\"2026-02-08\"},{\"date\":\"2026-02-09\"},{\"date\":\"2026-02-10\"},{\"date\":\"2026-02-11\"},{\"date\":\"2026-02-12\"},{\"date\":\"2026-02-13\"},{\"date\":\"2026-02-14\"},{\"date\":\"2026-02-15\"},{\"date\":\"2026-02-16\"},{\"date\":\"2026-02-17\"},{\"date\":\"2026-02-18\"},{\"date\":\"2026-02-19\"},{\"date\":\"2026-02-20\"},{\"date\":\"2026-02-21\"},{\"date\":\"2026-02-22\"},{\"date\":\"2026-02-23\"},{\"date\":\"2026-02-24\"},{\"date\":\"2026-02-25\"},{\"date\":\"2026-02-26\"},{\"date\":\"2026-02-27\"},{\"date\":\"2026-02-28\"},{\"date\":\"2026-03-01\"},{\"date\":\"2026-03-02\"},{\"date\":\"2026-03-03\"},{\"date\":\"2026-03-04\"},{\"date\":\"2026-03-05\"},{\"date\":\"2026-03-06\"},{\"date\":\"2026-03-07\"},{\"date\":\"2026-03-08\"},{\"date\":\"2026-03-09\"},{\"date\":\"2026-03-10\"},{\"date\":\"2026-03-11\"},{\"date\":\"2026-03-12\"},{\"date\":\"2026-03-13\"},{\"date\":\"2026-03-14\"},{\"date\":\"2026-03-15\"},{\"date\":\"2026-03-16\"},{\"date\":\"2026-03-17\"},{\"date\":\"2026-03-18\"},{\"date\":\"2026-03-19\"},{\"date\":\"2026-03-20\"},{\"date\":\"2026-03-21\"},{\"date\":\"2026-03-22\"},{\"date\":\"2026-03-23\"},{\"date\":\"2026-03-24\"},{\"date\":\"2026-03-25\"},{\"date\":\"2026-03-26\"},{\"date\":\"2026-03-27\"},{\"date\":\"2026-03-28\"},{\"date\":\"2026-03-29\"},{\"date\":\"2026-03-30\"},{\"date\":\"2026-03-31\"},{\"date\":\"2026-04-01\"},{\"date\":\"2026-04-02\"},{\"date\":\"2026-04-03\"},{\"date\":\"2026-04-04\"},{\"date\":\"2026-04-05\"},{\"date\":\"2026-04-06\"},{\"date\":\"2026-04-07\"},{\"date\":\"2026-04-08\"},{\"date\":\"2026-04-09\"},{\"date\":\"2026-04-10\"},{\"date\":\"2026-04-11\"},{\"date\":\"2026-04-12\"},{\"date\":\"2026-04-13\"},{\"date\":\"2026-04-14\"},{\"date\":\"2026-04-15\"},{\"date\":\"2026-04-16\"},{\"date\":\"2026-04-17\"},{\"date\":\"2026-04-18\"},{\"date\":\"2026-04-19\"},{\"date\":\"2026-04-20\"},{\"date\":\"2026-04-21\"},{\"date\":\"2026-04-22\"},{\"date\":\"2026-04-23\"},{\"date\":\"2026-04-24\"},{\"date\":\"2026-04-25\"},{\"date\":\"2026-04-26\"},{\"date\":\"2026-04-27\"},{\"date\":\"2026-04-28\"},{\"date\":\"2026-04-29\"},{\"date\":\"2026-04-30\"},{\"date\":\"2026-05-01\"},{\"date\":\"2026-05-02\"},{\"date\":\"2026-05-03\"},{\"date\":\"2026-05-04\"},{\"date\":\"2026-05-05\"},{\"date\":\"2026-05-06\"},{\"date\":\"2026-05-07\"},{\"date\":\"2026-05-08\"},{\"date\":\"2026-05-09\"},{\"date\":\"2026-05-10\"},{\"date\":\"2026-05-11\"},{\"date\":\"2026-05-12\"},{\"date\":\"2026-05-13\"},{\"date\":\"2026-05-14\"},{\"date\":\"2026-05-15\"},{\"date\":\"2026-05-16\"},{\"date\":\"2026-05-17\"},{\"date\":\"2026-05-18\"},{\"date\":\"2026-05-19\"},{\"date\":\"2026-05-20\"},{\"date\":\"2026-05-21\"},{\"date\":\"2026-05-22\"},{\"date\":\"2026-05-23\"},{\"date\":\"2026-05-24\"},{\"date\":\"2026-05-25\"},{\"date\":\"2026-05-26\"},{\"date\":\"2026-05-27\"},{\"date\":\"2026-05-28\"},{\"date\":\"2026-05-29\"},{\"date\":\"2026-05-30\"},{\"date\":\"2026-05-31\"},{\"date\":\"2026-06-01\"},{\"date\":\"2026-06-02\"},{\"date\":\"2026-06-03\"},{\"date\":\"2026-06-04\"},{\"date\":\"2026-06-05\"},{\"date\":\"2026-06-06\"},{\"date\":\"2026-06-07\"},{\"date\":\"2026-06-08\"},{\"date\":\"2026-06-09\"},{\"date\":\"2026-06-10\"},{\"date\":\"2026-06-11\"},{\"date\":\"2026-06-12\"},{\"date\":\"2026-06-13\"},{\"date\":\"2026-06-14\"},{\"date\":\"2026-06-15\"},{\"date\":\"2026-06-16\"},{\"date\":\"2026-06-17\"},{\"date\":\"2026-06-18\"},{\"date\":\"2026-06-19\"},{\"date\":\"2026-06-20\"},{\"date\":\"2026-06-21\"},{\"date\":\"2026-06-22\"},{\"date\":\"2026-06-23\"},{\"date\":\"2026-06-24\"},{\"date\":\"2026-06-25\"},{\"date\":\"2026-06-26\"},{\"date\":\"2026-06-27\"},{\"date\":\"2026-06-28\"},{\"date\":\"2026-06-29\"},{\"date\":\"2026-06-30\"},{\"date\":\"2026-07-01\"},{\"date\":\"2026-07-02\"},{\"date\":\"2026-07-03\"},{\"date\":\"2026-07-04\"},{\"date\":\"2026-07-05\"},{\"date\":\"2026-07-06\"},{\"date\":\"2026-07-07\"},{\"date\":\"2026-07-08\"},{\"date\":\"2026-07-09\"},{\"date\":\"2026-07-10\"},{\"date\":\"2026-07-11\"},{\"date\":\"2026-07-12\"},{\"date\":\"2026-07-13\"},{\"date\":\"2026-07-14\"},{\"date\":\"2026-07-15\"},{\"date\":\"2026-07-16\"},{\"date\":\"2026-07-17\"},{\"date\":\"2026-07-18\"},{\"date\":\"2026-07-19\"},{\"date\":\"2026-07-20\"},{\"date\":\"2026-07-21\"},{\"date\":\"2026-07-22\"},{\"date\":\"2026-07-23\"},{\"date\":\"2026-07-24\"},{\"date\":\"2026-07-25\"},{\"date\":\"2026-07-26\"},{\"date\":\"2026-07-27\"},{\"date\":\"2026-07-28\"},{\"date\":\"2026-07-29\"},{\"date\":\"2026-07-30\"},{\"date\":\"2026-07-31\"},{\"date\":\"2026-08-01\"},{\"date\":\"2026-08-02\"},{\"date\":\"2026-08-03\"},{\"date\":\"2026-08-04\"},{\"date\":\"2026-08-05\"},{\"date\":\"2026-08-06\"},{\"date\":\"2026-08-07\"},{\"date\":\"2026-08-08\"},{\"date\":\"2026-08-09\"},{\"date\":\"2026-08-10\"},{\"date\":\"2026-08-11\"},{\"date\":\"2026-08-12\"},{\"date\":\"2026-08-13\"},{\"date\":\"2026-08-14\"},{\"date\":\"2026-08-15\"},{\"date\":\"2026-08-16\"},{\"date\":\"2026-08-17\"},{\"date\":\"2026-08-18\"},{\"date\":\"2026-08-19\"},{\"date\":\"2026-08-20\"},{\"date\":\"2026-08-21\"},{\"date\":\"2026-08-22\"},{\"date\":\"2026-08-23\"},{\"date\":\"2026-08-24\"},{\"date\":\"2026-08-25\"},{\"date\":\"2026-08-26\"},{\"date\":\"2026-08-27\"},{\"date\":\"2026-08-28\"},{\"date\":\"2026-08-29\"},{\"date\":\"2026-08-30\"},{\"date\":\"2026-08-31\"},{\"date\":\"2026-09-01\"},{\"date\":\"2026-09-02\"},{\"date\":\"2026-09-03\"},{\"date\":\"2026-09-04\"},{\"date\":\"2026-09-05\"},{\"date\":\"2026-09-06\"},{\"date\":\"2026-09-07\"},{\"date\":\"2026-09-08\"},{\"date\":\"2026-09-09\"},{\"date\":\"2026-09-10\"},{\"date\":\"2026-09-11\"},{\"date\":\"2026-09-12\"},{\"date\":\"2026-09-13\"},{\"date\":\"2026-09-14\"},{\"date\":\"2026-09-15\"},{\"date\":\"2026-09-16\"},{\"date\":\"2026-09-17\"},{\"date\":\"2026-09-18\"},{\"date\":\"2026-09-19\"},{\"date\":\"2026-09-20\"},{\"date\":\"2026-09-21\"},{\"date\":\"2026-09-22\"},{\"date\":\"2026-09-23\"},{\"date\":\"2026-09-24\"},{\"date\":\"2026-09-25\"},{\"date\":\"2026-09-26\"},{\"date\":\"2026-09-27\"},{\"date\":\"2026-09-28\"},{\"date\":\"2026-09-29\"},{\"date\":\"2026-09-30\"},{\"date\":\"2026-10-01\"},{\"date\":\"2026-10-02\"},{\"date\":\"2026-10-03\"},{\"date\":\"2026-10-04\"},{\"date\":\"2026-10-05\"},{\"date\":\"2026-10-06\"},{\"date\":\"2026-10-07\"},{\"date\":\"2026-10-08\"},{\"date\":\"2026-10-09\"},{\"date\":\"2026-10-10\"},{\"date\":\"2026-10-11\"},{\"date\":\"2026-10-12\"},{\"date\":\"2026-10-13\"},{\"date\":\"2026-10-14\"},{\"date\":\"2026-10-15\"},{\"date\":\"2026-10-16\"},{\"date\":\"2026-10-17\"},{\"date\":\"2026-10-18\"},{\"date\":\"2026-10-19\"},{\"date\":\"2026-10-20\"},{\"date\":\"2026-10-21\"},{\"date\":\"2026-10-22\"},{\"date\":\"2026-10-23\"},{\"date\":\"2026-10-24\"},{\"date\":\"2026-10-25\"},{\"date\":\"2026-10-26\"},{\"date\":\"2026-10-27\"},{\"date\":\"2026-10-28\"},{\"date\":\"2026-10-29\"},{\"date\":\"2026-10-30\"},{\"date\":\"2026-10-31\"},{\"date\":\"2026-11-01\"},{\"date\":\"2026-11-02\"},{\"date\":\"2026-11-03\"},{\"date\":\"2026-11-04\"},{\"date\":\"2026-11-05\"},{\"date\":\"2026-11-06\"},{\"date\":\"2026-11-07\"},{\"date\":\"2026-11-08\"},{\"date\":\"2026-11-09\"},{\"date\":\"2026-11-10\"},{\"date\":\"2026-11-11\"},{\"date\":\"2026-11-12\"},{\"date\":\"2026-11-13\"},{\"date\":\"2026-11-14\"},{\"date\":\"2026-11-15\"},{\"date\":\"2026-11-16\"},{\"date\":\"2026-11-17\"},{\"date\":\"2026-11-18\"},{\"date\":\"2026-11-19\"},{\"date\":\"2026-11-20\"},{\"date\":\"2026-11-21\"},{\"date\":\"2026-11-22\"},{\"date\":\"2026-11-23\"},{\"date\":\"2026-11-24\"},{\"date\":\"2026-11-25\"},{\"date\":\"2026-11-26\"},{\"date\":\"2026-11-27\"},{\"date\":\"2026-11-28\"},{\"date\":\"2026-11-29\"},{\"date\":\"2026-11-30\"},{\"date\":\"2026-12-01\"},{\"date\":\"2026-12-02\"},{\"date\":\"2026-12-03\"},{\"date\":\"2026-12-04\"},{\"date\":\"2026-12-05\"},{\"date\":\"2026-12-06\"},{\"date\":\"2026-12-07\"},{\"date\":\"2026-12-08\"},{\"date\":\"2026-12-09\"},{\"date\":\"2026-12-10\"},{\"date\":\"2026-12-11\"},{\"date\":\"2026-12-12\"},{\"date\":\"2026-12-13\"},{\"date\":\"2026-12-14\"},{\"date\":\"2026-12-15\"},{\"date\":\"2026-12-16\"},{\"date\":\"2026-12-17\"},{\"date\":\"2026-12-18\"},{\"date\":\"2026-12-19\"},{\"date\":\"2026-12-20\"},{\"date\":\"2026-12-21\"},{\"date\":\"2026-12-22\"},{\"date\":\"2026-12-23\"},{\"date\":\"2026-12-24\"},{\"date\":\"2026-12-25\"},{\"date\":\"2026-12-26\"},{\"date\":\"2026-12-27\"},{\"date\":\"2026-12-28\"},{\"date\":\"2026-12-29\"},{\"date\":\"2026-12-30\"},{\"date\":\"2026-12-31\"},{\"date\":\"2027-01-01\"},{\"date\":\"2027-01-02\"},{\"date\":\"2027-01-03\"},{\"date\":\"2027-01-04\"},{\"date\":\"2027-01-05\"},{\"date\":\"2027-01-06\"},{\"date\":\"2027-01-07\"},{\"date\":\"2027-01-08\"},{\"date\":\"2027-01-09\"},{\"date\":\"2027-01-10\"},{\"date\":\"2027-01-11\"},{\"date\":\"2027-01-12\"},{\"date\":\"2027-01-13\"},{\"date\":\"2027-01-14\"},{\"date\":\"2027-01-15\"},{\"date\":\"2027-01-16\"},{\"date\":\"2027-01-17\"},{\"date\":\"2027-01-18\"},{\"date\":\"2027-01-19\"},{\"date\":\"2027-01-20\"},{\"date\":\"2027-01-21\"},{\"date\":\"2027-01-22\"},{\"date\":\"2027-01-23\"},{\"date\":\"2027-01-24\"},{\"date\":\"2027-01-25\"},{\"date\":\"2027-01-26\"},{\"date\":\"2027-01-27\"},{\"date\":\"2027-01-28\"},{\"date\":\"2027-01-29\"},{\"date\":\"2027-01-30\"},{\"date\":\"2027-01-31\"},{\"date\":\"2027-02-01\"},{\"date\":\"2027-02-02\"},{\"date\":\"2027-02-03\"},{\"date\":\"2027-02-04\"},{\"date\":\"2027-02-05\"},{\"date\":\"2027-02-06\"},{\"date\":\"2027-02-07\"},{\"date\":\"2027-02-08\"},{\"date\":\"2027-02-09\"},{\"date\":\"2027-02-10\"},{\"date\":\"2027-02-11\"},{\"date\":\"2027-02-12\"},{\"date\":\"2027-02-13\"},{\"date\":\"2027-02-14\"},{\"date\":\"2027-02-15\"},{\"date\":\"2027-02-16\"},{\"date\":\"2027-02-17\"},{\"date\":\"2027-02-18\"},{\"date\":\"2027-02-19\"},{\"date\":\"2027-02-20\"},{\"date\":\"2027-02-21\"},{\"date\":\"2027-02-22\"},{\"date\":\"2027-02-23\"},{\"date\":\"2027-02-24\"},{\"date\":\"2027-02-25\"},{\"date\":\"2027-02-26\"},{\"date\":\"2027-02-27\"},{\"date\":\"2027-02-28\"},{\"date\":\"2027-03-01\"},{\"date\":\"2027-03-02\"},{\"date\":\"2027-03-03\"},{\"date\":\"2027-03-04\"},{\"date\":\"2027-03-05\"},{\"date\":\"2027-03-06\"},{\"date\":\"2027-03-07\"},{\"date\":\"2027-03-08\"},{\"date\":\"2027-03-09\"},{\"date\":\"2027-03-10\"},{\"date\":\"2027-03-11\"},{\"date\":\"2027-03-12\"},{\"date\":\"2027-03-13\"},{\"date\":\"2027-03-14\"},{\"date\":\"2027-03-15\"},{\"date\":\"2027-03-16\"},{\"date\":\"2027-03-17\"},{\"date\":\"2027-03-18\"},{\"date\":\"2027-03-19\"},{\"date\":\"2027-03-20\"},{\"date\":\"2027-03-21\"},{\"date\":\"2027-03-22\"},{\"date\":\"2027-03-23\"},{\"date\":\"2027-03-24\"},{\"date\":\"2027-03-25\"},{\"date\":\"2027-03-26\"},{\"date\":\"2027-03-27\"},{\"date\":\"2027-03-28\"},{\"date\":\"2027-03-29\"},{\"date\":\"2027-03-30\"},{\"date\":\"2027-03-31\"},{\"date\":\"2027-04-01\"},{\"date\":\"2027-04-02\"},{\"date\":\"2027-04-03\"},{\"date\":\"2027-04-04\"},{\"date\":\"2027-04-05\"},{\"date\":\"2027-04-06\"},{\"date\":\"2027-04-07\"},{\"date\":\"2027-04-08\"},{\"date\":\"2027-04-09\"},{\"date\":\"2027-04-10\"},{\"date\":\"2027-04-11\"},{\"date\":\"2027-04-12\"},{\"date\":\"2027-04-13\"},{\"date\":\"2027-04-14\"},{\"date\":\"2027-04-15\"},{\"date\":\"2027-04-16\"},{\"date\":\"2027-04-17\"},{\"date\":\"2027-04-18\"},{\"date\":\"2027-04-19\"},{\"date\":\"2027-04-20\"},{\"date\":\"2027-04-21\"},{\"date\":\"2027-04-22\"},{\"date\":\"2027-04-23\"},{\"date\":\"2027-04-24\"},{\"date\":\"2027-04-25\"},{\"date\":\"2027-04-26\"},{\"date\":\"2027-04-27\"},{\"date\":\"2027-04-28\"},{\"date\":\"2027-04-29\"},{\"date\":\"2027-04-30\"},{\"date\":\"2027-05-01\"},{\"date\":\"2027-05-02\"},{\"date\":\"2027-05-03\"},{\"date\":\"2027-05-04\"},{\"date\":\"2027-05-05\"},{\"date\":\"2027-05-06\"},{\"date\":\"2027-05-07\"},{\"date\":\"2027-05-08\"},{\"date\":\"2027-05-09\"},{\"date\":\"2027-05-10\"},{\"date\":\"2027-05-11\"},{\"date\":\"2027-05-12\"},{\"date\":\"2027-05-13\"},{\"date\":\"2027-05-14\"},{\"date\":\"2027-05-15\"},{\"date\":\"2027-05-16\"},{\"date\":\"2027-05-17\"},{\"date\":\"2027-05-18\"},{\"date\":\"2027-05-19\"},{\"date\":\"2027-05-20\"},{\"date\":\"2027-05-21\"},{\"date\":\"2027-05-22\"},{\"date\":\"2027-05-23\"},{\"date\":\"2027-05-24\"},{\"date\":\"2027-05-25\"},{\"date\":\"2027-05-26\"},{\"date\":\"2027-05-27\"},{\"date\":\"2027-05-28\"},{\"date\":\"2027-05-29\"},{\"date\":\"2027-05-30\"},{\"date\":\"2027-05-31\"},{\"date\":\"2027-06-01\"},{\"date\":\"2027-06-02\"},{\"date\":\"2027-06-03\"},{\"date\":\"2027-06-04\"},{\"date\":\"2027-06-05\"},{\"date\":\"2027-06-06\"},{\"date\":\"2027-06-07\"},{\"date\":\"2027-06-08\"},{\"date\":\"2027-06-09\"},{\"date\":\"2027-06-10\"},{\"date\":\"2027-06-11\"},{\"date\":\"2027-06-12\"},{\"date\":\"2027-06-13\"},{\"date\":\"2027-06-14\"},{\"date\":\"2027-06-15\"},{\"date\":\"2027-06-16\"},{\"date\":\"2027-06-17\"},{\"date\":\"2027-06-18\"},{\"date\":\"2027-06-19\"},{\"date\":\"2027-06-20\"},{\"date\":\"2027-06-21\"},{\"date\":\"2027-06-22\"},{\"date\":\"2027-06-23\"},{\"date\":\"2027-06-24\"},{\"date\":\"2027-06-25\"},{\"date\":\"2027-06-26\"},{\"date\":\"2027-06-27\"},{\"date\":\"2027-06-28\"},{\"date\":\"2027-06-29\"},{\"date\":\"2027-06-30\"},{\"date\":\"2027-07-01\"},{\"date\":\"2027-07-02\"},{\"date\":\"2027-07-03\"},{\"date\":\"2027-07-04\"},{\"date\":\"2027-07-05\"},{\"date\":\"2027-07-06\"},{\"date\":\"2027-07-07\"},{\"date\":\"2027-07-08\"},{\"date\":\"2027-07-09\"},{\"date\":\"2027-07-10\"},{\"date\":\"2027-07-11\"},{\"date\":\"2027-07-12\"},{\"date\":\"2027-07-13\"},{\"date\":\"2027-07-14\"},{\"date\":\"2027-07-15\"},{\"date\":\"2027-07-16\"},{\"date\":\"2027-07-17\"},{\"date\":\"2027-07-18\"},{\"date\":\"2027-07-19\"},{\"date\":\"2027-07-20\"},{\"date\":\"2027-07-21\"},{\"date\":\"2027-07-22\"},{\"date\":\"2027-07-23\"},{\"date\":\"2027-07-24\"},{\"date\":\"2027-07-25\"},{\"date\":\"2027-07-26\"},{\"date\":\"2027-07-27\"},{\"date\":\"2027-07-28\"},{\"date\":\"2027-07-29\"},{\"date\":\"2027-07-30\"},{\"date\":\"2027-07-31\"},{\"date\":\"2027-08-01\"},{\"date\":\"2027-08-02\"},{\"date\":\"2027-08-03\"},{\"date\":\"2027-08-04\"},{\"date\":\"2027-08-05\"},{\"date\":\"2027-08-06\"},{\"date\":\"2027-08-07\"},{\"date\":\"2027-08-08\"},{\"date\":\"2027-08-09\"},{\"date\":\"2027-08-10\"},{\"date\":\"2027-08-11\"},{\"date\":\"2027-08-12\"},{\"date\":\"2027-08-13\"},{\"date\":\"2027-08-14\"},{\"date\":\"2027-08-15\"},{\"date\":\"2027-08-16\"},{\"date\":\"2027-08-17\"},{\"date\":\"2027-08-18\"},{\"date\":\"2027-08-19\"},{\"date\":\"2027-08-20\"},{\"date\":\"2027-08-21\"},{\"date\":\"2027-08-22\"},{\"date\":\"2027-08-23\"},{\"date\":\"2027-08-24\"},{\"date\":\"2027-08-25\"},{\"date\":\"2027-08-26\"},{\"date\":\"2027-08-27\"},{\"date\":\"2027-08-28\"},{\"date\":\"2027-08-29\"},{\"date\":\"2027-08-30\"},{\"date\":\"2027-08-31\"},{\"date\":\"2027-09-01\"},{\"date\":\"2027-09-02\"},{\"date\":\"2027-09-03\"},{\"date\":\"2027-09-04\"},{\"date\":\"2027-09-05\"},{\"date\":\"2027-09-06\"},{\"date\":\"2027-09-07\"},{\"date\":\"2027-09-08\"},{\"date\":\"2027-09-09\"},{\"date\":\"2027-09-10\"},{\"date\":\"2027-09-11\"},{\"date\":\"2027-09-12\"},{\"date\":\"2027-09-13\"},{\"date\":\"2027-09-14\"},{\"date\":\"2027-09-15\"},{\"date\":\"2027-09-16\"},{\"date\":\"2027-09-17\"},{\"date\":\"2027-09-18\"},{\"date\":\"2027-09-19\"},{\"date\":\"2027-09-20\"},{\"date\":\"2027-09-21\"},{\"date\":\"2027-09-22\"},{\"date\":\"2027-09-23\"},{\"date\":\"2027-09-24\"},{\"date\":\"2027-09-25\"},{\"date\":\"2027-09-26\"},{\"date\":\"2027-09-27\"},{\"date\":\"2027-09-28\"},{\"date\":\"2027-09-29\"},{\"date\":\"2027-09-30\"},{\"date\":\"2027-10-01\"},{\"date\":\"2027-10-02\"},{\"date\":\"2027-10-03\"},{\"date\":\"2027-10-04\"},{\"date\":\"2027-10-05\"},{\"date\":\"2027-10-06\"},{\"date\":\"2027-10-07\"},{\"date\":\"2027-10-08\"},{\"date\":\"2027-10-09\"},{\"date\":\"2027-10-10\"},{\"date\":\"2027-10-11\"},{\"date\":\"2027-10-12\"},{\"date\":\"2027-10-13\"},{\"date\":\"2027-10-14\"},{\"date\":\"2027-10-15\"},{\"date\":\"2027-10-16\"},{\"date\":\"2027-10-17\"},{\"date\":\"2027-10-18\"},{\"date\":\"2027-10-19\"},{\"date\":\"2027-10-20\"},{\"date\":\"2027-10-21\"},{\"date\":\"2027-10-22\"},{\"date\":\"2027-10-23\"},{\"date\":\"2027-10-24\"},{\"date\":\"2027-10-25\"},{\"date\":\"2027-10-26\"},{\"date\":\"2027-10-27\"},{\"date\":\"2027-10-28\"},{\"date\":\"2027-10-29\"},{\"date\":\"2027-10-30\"},{\"date\":\"2027-10-31\"},{\"date\":\"2027-11-01\"},{\"date\":\"2027-11-02\"},{\"date\":\"2027-11-03\"},{\"date\":\"2027-11-04\"},{\"date\":\"2027-11-05\"},{\"date\":\"2027-11-06\"},{\"date\":\"2027-11-07\"},{\"date\":\"2027-11-08\"},{\"date\":\"2027-11-09\"},{\"date\":\"2027-11-10\"},{\"date\":\"2027-11-11\"},{\"date\":\"2027-11-12\"},{\"date\":\"2027-11-13\"},{\"date\":\"2027-11-14\"},{\"date\":\"2027-11-15\"},{\"date\":\"2027-11-16\"},{\"date\":\"2027-11-17\"},{\"date\":\"2027-11-18\"},{\"date\":\"2027-11-19\"},{\"date\":\"2027-11-20\"},{\"date\":\"2027-11-21\"},{\"date\":\"2027-11-22\"},{\"date\":\"2027-11-23\"},{\"date\":\"2027-11-24\"},{\"date\":\"2027-11-25\"},{\"date\":\"2027-11-26\"},{\"date\":\"2027-11-27\"},{\"date\":\"2027-11-28\"},{\"date\":\"2027-11-29\"},{\"date\":\"2027-11-30\"},{\"date\":\"2027-12-01\"},{\"date\":\"2027-12-02\"},{\"date\":\"2027-12-03\"},{\"date\":\"2027-12-04\"},{\"date\":\"2027-12-05\"},{\"date\":\"2027-12-06\"},{\"date\":\"2027-12-07\"},{\"date\":\"2027-12-08\"},{\"date\":\"2027-12-09\"},{\"date\":\"2027-12-10\"},{\"date\":\"2027-12-11\"},{\"date\":\"2027-12-12\"},{\"date\":\"2027-12-13\"},{\"date\":\"2027-12-14\"},{\"date\":\"2027-12-15\"},{\"date\":\"2027-12-16\"},{\"date\":\"2027-12-17\"},{\"date\":\"2027-12-18\"},{\"date\":\"2027-12-19\"},{\"date\":\"2027-12-20\"},{\"date\":\"2027-12-21\"},{\"date\":\"2027-12-22\"},{\"date\":\"2027-12-23\"},{\"date\":\"2027-12-24\"},{\"date\":\"2027-12-25\"},{\"date\":\"2027-12-26\"},{\"date\":\"2027-12-27\"},{\"date\":\"2027-12-28\"},{\"date\":\"2027-12-29\"},{\"date\":\"2027-12-30\"},{\"date\":\"2027-12-31\"},{\"date\":\"2028-01-01\"},{\"date\":\"2028-01-02\"},{\"date\":\"2028-01-03\"},{\"date\":\"2028-01-04\"},{\"date\":\"2028-01-05\"},{\"date\":\"2028-01-06\"},{\"date\":\"2028-01-07\"},{\"date\":\"2028-01-08\"},{\"date\":\"2028-01-09\"},{\"date\":\"2028-01-10\"},{\"date\":\"2028-01-11\"},{\"date\":\"2028-01-12\"},{\"date\":\"2028-01-13\"},{\"date\":\"2028-01-14\"},{\"date\":\"2028-01-15\"},{\"date\":\"2028-01-16\"},{\"date\":\"2028-01-17\"},{\"date\":\"2028-01-18\"},{\"date\":\"2028-01-19\"},{\"date\":\"2028-01-20\"},{\"date\":\"2028-01-21\"},{\"date\":\"2028-01-22\"},{\"date\":\"2028-01-23\"},{\"date\":\"2028-01-24\"},{\"date\":\"2028-01-25\"},{\"date\":\"2028-01-26\"},{\"date\":\"2028-01-27\"},{\"date\":\"2028-01-28\"},{\"date\":\"2028-01-29\"},{\"date\":\"2028-01-30\"},{\"date\":\"2028-01-31\"},{\"date\":\"2028-02-01\"},{\"date\":\"2028-02-02\"},{\"date\":\"2028-02-03\"},{\"date\":\"2028-02-04\"},{\"date\":\"2028-02-05\"},{\"date\":\"2028-02-06\"},{\"date\":\"2028-02-07\"},{\"date\":\"2028-02-08\"},{\"date\":\"2028-02-09\"},{\"date\":\"2028-02-10\"},{\"date\":\"2028-02-11\"},{\"date\":\"2028-02-12\"},{\"date\":\"2028-02-13\"},{\"date\":\"2028-02-14\"},{\"date\":\"2028-02-15\"},{\"date\":\"2028-02-16\"},{\"date\":\"2028-02-17\"},{\"date\":\"2028-02-18\"},{\"date\":\"2028-02-19\"},{\"date\":\"2028-02-20\"},{\"date\":\"2028-02-21\"},{\"date\":\"2028-02-22\"},{\"date\":\"2028-02-23\"},{\"date\":\"2028-02-24\"},{\"date\":\"2028-02-25\"},{\"date\":\"2028-02-26\"},{\"date\":\"2028-02-27\"},{\"date\":\"2028-02-28\"},{\"date\":\"2028-02-29\"},{\"date\":\"2028-03-01\"},{\"date\":\"2028-03-02\"},{\"date\":\"2028-03-03\"},{\"date\":\"2028-03-04\"},{\"date\":\"2028-03-05\"},{\"date\":\"2028-03-06\"},{\"date\":\"2028-03-07\"},{\"date\":\"2028-03-08\"},{\"date\":\"2028-03-09\"},{\"date\":\"2028-03-10\"},{\"date\":\"2028-03-11\"},{\"date\":\"2028-03-12\"},{\"date\":\"2028-03-13\"},{\"date\":\"2028-03-14\"},{\"date\":\"2028-03-15\"},{\"date\":\"2028-03-16\"},{\"date\":\"2028-03-17\"},{\"date\":\"2028-03-18\"},{\"date\":\"2028-03-19\"},{\"date\":\"2028-03-20\"},{\"date\":\"2028-03-21\"},{\"date\":\"2028-03-22\"},{\"date\":\"2028-03-23\"},{\"date\":\"2028-03-24\"},{\"date\":\"2028-03-25\"},{\"date\":\"2028-03-26\"},{\"date\":\"2028-03-27\"},{\"date\":\"2028-03-28\"},{\"date\":\"2028-03-29\"},{\"date\":\"2028-03-30\"},{\"date\":\"2028-03-31\"},{\"date\":\"2028-04-01\"},{\"date\":\"2028-04-02\"},{\"date\":\"2028-04-03\"},{\"date\":\"2028-04-04\"},{\"date\":\"2028-04-05\"},{\"date\":\"2028-04-06\"},{\"date\":\"2028-04-07\"},{\"date\":\"2028-04-08\"},{\"date\":\"2028-04-09\"},{\"date\":\"2028-04-10\"},{\"date\":\"2028-04-11\"},{\"date\":\"2028-04-12\"},{\"date\":\"2028-04-13\"},{\"date\":\"2028-04-14\"},{\"date\":\"2028-04-15\"},{\"date\":\"2028-04-16\"},{\"date\":\"2028-04-17\"},{\"date\":\"2028-04-18\"},{\"date\":\"2028-04-19\"},{\"date\":\"2028-04-20\"},{\"date\":\"2028-04-21\"},{\"date\":\"2028-04-22\"},{\"date\":\"2028-04-23\"},{\"date\":\"2028-04-24\"},{\"date\":\"2028-04-25\"},{\"date\":\"2028-04-26\"},{\"date\":\"2028-04-27\"},{\"date\":\"2028-04-28\"},{\"date\":\"2028-04-29\"},{\"date\":\"2028-04-30\"},{\"date\":\"2028-05-01\"},{\"date\":\"2028-05-02\"},{\"date\":\"2028-05-03\"},{\"date\":\"2028-05-04\"},{\"date\":\"2028-05-05\"},{\"date\":\"2028-05-06\"},{\"date\":\"2028-05-07\"},{\"date\":\"2028-05-08\"},{\"date\":\"2028-05-09\"},{\"date\":\"2028-05-10\"},{\"date\":\"2028-05-11\"},{\"date\":\"2028-05-12\"},{\"date\":\"2028-05-13\"},{\"date\":\"2028-05-14\"},{\"date\":\"2028-05-15\"},{\"date\":\"2028-05-16\"},{\"date\":\"2028-05-17\"},{\"date\":\"2028-05-18\"},{\"date\":\"2028-05-19\"},{\"date\":\"2028-05-20\"},{\"date\":\"2028-05-21\"},{\"date\":\"2028-05-22\"},{\"date\":\"2028-05-23\"},{\"date\":\"2028-05-24\"},{\"date\":\"2028-05-25\"},{\"date\":\"2028-05-26\"},{\"date\":\"2028-05-27\"},{\"date\":\"2028-05-28\"},{\"date\":\"2028-05-29\"},{\"date\":\"2028-05-30\"},{\"date\":\"2028-05-31\"},{\"date\":\"2028-06-01\"},{\"date\":\"2028-06-02\"},{\"date\":\"2028-06-03\"},{\"date\":\"2028-06-04\"},{\"date\":\"2028-06-05\"},{\"date\":\"2028-06-06\"},{\"date\":\"2028-06-07\"},{\"date\":\"2028-06-08\"},{\"date\":\"2028-06-09\"},{\"date\":\"2028-06-10\"},{\"date\":\"2028-06-11\"},{\"date\":\"2028-06-12\"},{\"date\":\"2028-06-13\"},{\"date\":\"2028-06-14\"},{\"date\":\"2028-06-15\"},{\"date\":\"2028-06-16\"},{\"date\":\"2028-06-17\"},{\"date\":\"2028-06-18\"},{\"date\":\"2028-06-19\"},{\"date\":\"2028-06-20\"},{\"date\":\"2028-06-21\"},{\"date\":\"2028-06-22\"},{\"date\":\"2028-06-23\"},{\"date\":\"2028-06-24\"},{\"date\":\"2028-06-25\"},{\"date\":\"2028-06-26\"},{\"date\":\"2028-06-27\"},{\"date\":\"2028-06-28\"},{\"date\":\"2028-06-29\"},{\"date\":\"2028-06-30\"},{\"date\":\"2028-07-01\"},{\"date\":\"2028-07-02\"},{\"date\":\"2028-07-03\"},{\"date\":\"2028-07-04\"},{\"date\":\"2028-07-05\"},{\"date\":\"2028-07-06\"},{\"date\":\"2028-07-07\"},{\"date\":\"2028-07-08\"},{\"date\":\"2028-07-09\"},{\"date\":\"2028-07-10\"},{\"date\":\"2028-07-11\"},{\"date\":\"2028-07-12\"},{\"date\":\"2028-07-13\"},{\"date\":\"2028-07-14\"},{\"date\":\"2028-07-15\"},{\"date\":\"2028-07-16\"},{\"date\":\"2028-07-17\"},{\"date\":\"2028-07-18\"},{\"date\":\"2028-07-19\"},{\"date\":\"2028-07-20\"},{\"date\":\"2028-07-21\"},{\"date\":\"2028-07-22\"},{\"date\":\"2028-07-23\"},{\"date\":\"2028-07-24\"},{\"date\":\"2028-07-25\"},{\"date\":\"2028-07-26\"},{\"date\":\"2028-07-27\"},{\"date\":\"2028-07-28\"},{\"date\":\"2028-07-29\"},{\"date\":\"2028-07-30\"},{\"date\":\"2028-07-31\"},{\"date\":\"2028-08-01\"},{\"date\":\"2028-08-02\"},{\"date\":\"2028-08-03\"},{\"date\":\"2028-08-04\"},{\"date\":\"2028-08-05\"},{\"date\":\"2028-08-06\"},{\"date\":\"2028-08-07\"},{\"date\":\"2028-08-08\"},{\"date\":\"2028-08-09\"},{\"date\":\"2028-08-10\"},{\"date\":\"2028-08-11\"},{\"date\":\"2028-08-12\"},{\"date\":\"2028-08-13\"},{\"date\":\"2028-08-14\"},{\"date\":\"2028-08-15\"},{\"date\":\"2028-08-16\"},{\"date\":\"2028-08-17\"},{\"date\":\"2028-08-18\"},{\"date\":\"2028-08-19\"},{\"date\":\"2028-08-20\"},{\"date\":\"2028-08-21\"},{\"date\":\"2028-08-22\"},{\"date\":\"2028-08-23\"},{\"date\":\"2028-08-24\"},{\"date\":\"2028-08-25\"},{\"date\":\"2028-08-26\"},{\"date\":\"2028-08-27\"},{\"date\":\"2028-08-28\"},{\"date\":\"2028-08-29\"},{\"date\":\"2028-08-30\"},{\"date\":\"2028-08-31\"},{\"date\":\"2028-09-01\"},{\"date\":\"2028-09-02\"},{\"date\":\"2028-09-03\"},{\"date\":\"2028-09-04\"},{\"date\":\"2028-09-05\"},{\"date\":\"2028-09-06\"},{\"date\":\"2028-09-07\"},{\"date\":\"2028-09-08\"},{\"date\":\"2028-09-09\"},{\"date\":\"2028-09-10\"},{\"date\":\"2028-09-11\"},{\"date\":\"2028-09-12\"},{\"date\":\"2028-09-13\"},{\"date\":\"2028-09-14\"},{\"date\":\"2028-09-15\"},{\"date\":\"2028-09-16\"},{\"date\":\"2028-09-17\"},{\"date\":\"2028-09-18\"},{\"date\":\"2028-09-19\"},{\"date\":\"2028-09-20\"},{\"date\":\"2028-09-21\"},{\"date\":\"2028-09-22\"},{\"date\":\"2028-09-23\"},{\"date\":\"2028-09-24\"},{\"date\":\"2028-09-25\"},{\"date\":\"2028-09-26\"},{\"date\":\"2028-09-27\"}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "limit_exceeded",
+                    "path": "exceptions",
+                    "params": {
+                        "limit": 1000
+                    },
+                    "en": "Exceptions: at most 1000 items are allowed.",
+                    "sk": "Výnimky: povolených je najviac 1000 položiek."
+                }
+            ],
+            "messages": {
+                "hours.exceptions": [
+                    "Exceptions: at most 1000 items are allowed."
+                ]
+            }
+        }
+    ],
+    "merged": [
+        {
+            "input": "{\"week\":{\"monday\":[\"09:00-12:00\",\"11:00-13:00\",\"13:00-14:00\"],\"tuesday\":[{\"from\":\"08:00\",\"to\":\"09:00\",\"label\":\"A\",\"capacity\":2},{\"from\":\"08:30\",\"to\":\"10:00\",\"label\":\"A\",\"capacity\":3,\"meta\":{\"k\":1}}]}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "14:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [
+                                {
+                                    "from": "08:00",
+                                    "to": "10:00",
+                                    "label": "A",
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": []
+        },
+        {
+            "input": "{\"week\":{\"sunday\":[\"20:00-02:00\"],\"monday\":[\"01:00-05:00\"],\"wednesday\":[\"00:00-24:00\"],\"thursday\":[\"00:00-24:00\"]}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "thursday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": [
+                                {
+                                    "from": "20:00",
+                                    "to": "05:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ]
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": []
+        },
+        {
+            "input": "{\"week\":{\"monday\":[\"00:00-24:00\"],\"tuesday\":[\"00:00-24:00\"],\"wednesday\":[\"00:00-24:00\"],\"thursday\":[\"00:00-24:00\"],\"friday\":[\"00:00-24:00\"],\"saturday\":[\"00:00-24:00\"],\"sunday\":[\"22:00-02:00\",\"00:00-24:00\"]}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "wednesday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "thursday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "friday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "saturday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "sunday": [
+                                {
+                                    "from": "00:00",
+                                    "to": "24:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ]
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": []
+        },
+        {
+            "input": "{\"week\":{\"saturday\":[\"22:00-23:00\",\"22:30-03:00\"],\"sunday\":[\"02:00-04:00\"]},\"exceptions\":[{\"date\":\"2026-12-24\",\"ranges\":[\"10:00-12:00\",\"11:00-13:00\",\"22:00-02:00\",\"23:00-01:00\"]},{\"date\":\"2026-12-25\",\"ranges\":[\"00:00-24:00\",\"23:00-02:00\"]}]}",
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [
+                                {
+                                    "from": "22:00",
+                                    "to": "04:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "10:00",
+                                "to": "13:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            },
+                            {
+                                "from": "22:00",
+                                "to": "02:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            }
+                        ],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-12-25",
+                        "until": "2026-12-25",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "00:00",
+                                "to": "24:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            },
+                            {
+                                "from": "23:00",
+                                "to": "02:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            }
+                        ],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "overlap",
+                    "path": "exceptions.1.ranges",
+                    "params": {
+                        "value": "23:00–02:00",
+                        "other": "exceptions.1.ranges",
+                        "other_value": "00:00–24:00"
+                    },
+                    "en": "Exception 2 (hours) (23:00–02:00) overlaps Exception 2 (hours) (00:00–24:00).",
+                    "sk": "Výnimka 2 (otváracie časy) (23:00–02:00): prekrýva sa s iným intervalom – Výnimka 2 (otváracie časy) (00:00–24:00)."
+                }
+            ]
+        },
+        {
+            "input": "{\"week\":{\"monday\":[{\"from\":\"09:00\",\"to\":\"12:00\",\"meta\":{\"a\":1,\"b\":2}},{\"from\":\"10:00\",\"to\":\"13:00\",\"meta\":{\"a\":1,\"b\":3}}],\"friday\":[\"09:00-10:00\",\"09:00-10:00\"]}}",
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "13:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": {
+                                        "a": 1
+                                    }
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "10:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": []
+        }
+    ],
+    "week_arrays": [
+        {
+            "input": "{\"monday\":[\"09:00-12:00\",{\"hours\":\"13:00-18:00\",\"data\":\"Afternoon\"}],\"tue\":{\"hours\":[\"08:00-10:00\"],\"data\":{\"room\":\"B\"}},\"exceptions\":{\"2026-12-24\":[],\"12-25\":{\"data\":\"Christmas\"},\"2026-12-27 to 2026-12-30\":[\"10:00-12:00\"],\"2026-10-17\":{\"hours\":\"10:00-12:00\",\"data\":\"Short day\"}},\"timezone\":\"Europe/Bratislava\",\"overflow\":true}",
+            "merge": false,
+            "valid": true,
+            "data": {
+                "timezone": "Europe/Bratislava",
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "12:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                },
+                                {
+                                    "from": "13:00",
+                                    "to": "18:00",
+                                    "label": "Afternoon",
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [
+                                {
+                                    "from": "08:00",
+                                    "to": "10:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": {
+                                        "room": "B"
+                                    }
+                                }
+                            ],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "12-25",
+                        "until": "12-25",
+                        "recurrence": "yearly",
+                        "ranges": [],
+                        "label": "Christmas",
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-12-27",
+                        "until": "2026-12-30",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "10:00",
+                                "to": "12:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            }
+                        ],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "2026-10-17",
+                        "until": "2026-10-17",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "10:00",
+                                "to": "12:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            }
+                        ],
+                        "label": "Short day",
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": []
+        },
+        {
+            "input": "{\"monday\":[\"09:00-12:00\",\"11:00-13:00\"],\"filters\":[],\"holiday\":[\"09:00-10:00\"],\"exceptions\":{\"2026-12-01 to 2026-12-30\":[\"25:00-26:00\"],\"12-24 TO 01-02\":[],\"2026-13-01\":[]}}",
+            "merge": false,
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "12:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                },
+                                {
+                                    "from": "11:00",
+                                    "to": "13:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-01",
+                        "until": "2026-12-30",
+                        "recurrence": "none",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    },
+                    {
+                        "id": null,
+                        "from": "12-24",
+                        "until": "01-02",
+                        "recurrence": "yearly",
+                        "ranges": [],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "unsupported_week_array_feature",
+                    "path": "filters",
+                    "params": {
+                        "feature": "filters"
+                    },
+                    "en": "The week-array feature “filters” is not supported.",
+                    "sk": "Funkcia týždenného poľa „filters“ nie je podporovaná."
+                },
+                {
+                    "code": "unknown_weekday",
+                    "path": "holiday",
+                    "params": {
+                        "value": "holiday"
+                    },
+                    "en": "Opening hours: “holiday” is not a weekday; use monday to sunday.",
+                    "sk": "Otváracie hodiny: „holiday“ nie je deň v týždni; použite monday až sunday."
+                },
+                {
+                    "code": "invalid_time",
+                    "path": "exceptions.2026-12-01 to 2026-12-30.0",
+                    "params": {
+                        "value": "25:00"
+                    },
+                    "en": "Exception 2026-12-01 to 2026-12-30, range 1: “25:00” is not a valid time; use HH:MM between 00:00 and 24:00.",
+                    "sk": "Výnimka 2026-12-01 to 2026-12-30, 1. interval: „25:00“ nie je platný čas; použite HH:MM od 00:00 do 24:00."
+                },
+                {
+                    "code": "invalid_time",
+                    "path": "exceptions.2026-12-01 to 2026-12-30.0",
+                    "params": {
+                        "value": "26:00"
+                    },
+                    "en": "Exception 2026-12-01 to 2026-12-30, range 1: “26:00” is not a valid time; use HH:MM between 00:00 and 24:00.",
+                    "sk": "Výnimka 2026-12-01 to 2026-12-30, 1. interval: „26:00“ nie je platný čas; použite HH:MM od 00:00 do 24:00."
+                },
+                {
+                    "code": "invalid_date",
+                    "path": "exceptions.2026-13-01.date",
+                    "params": {
+                        "value": "2026-13-01"
+                    },
+                    "en": "Exception 2026-13-01 (date): “2026-13-01” is not a real date; use YYYY-MM-DD.",
+                    "sk": "Výnimka 2026-13-01 (dátum): „2026-13-01“ nie je skutočný dátum; použite RRRR-MM-DD."
+                },
+                {
+                    "code": "overlap",
+                    "path": "monday.1",
+                    "params": {
+                        "value": "11:00–13:00",
+                        "other": "monday.0",
+                        "other_value": "09:00–12:00"
+                    },
+                    "en": "Monday, range 2 (11:00–13:00) overlaps Monday, range 1 (09:00–12:00).",
+                    "sk": "Pondelok, 2. interval (11:00–13:00): prekrýva sa s iným intervalom – Pondelok, 1. interval (09:00–12:00)."
+                }
+            ]
+        },
+        {
+            "input": "{\"wednesday\":{\"data\":\"Closed for stock\"},\"thursday\":\"10:00-11:00\",\"friday\":[{\"hours\":\"10:00-11:00\"},{\"hours\":\"bad\"}],\"exceptions\":\"nope\"}",
+            "merge": false,
+            "valid": false,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [
+                                {
+                                    "from": "10:00",
+                                    "to": "11:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "friday": [
+                                {
+                                    "from": "10:00",
+                                    "to": "11:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [],
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "exceptions",
+                    "params": [],
+                    "en": "Exceptions: missing or not in the expected format.",
+                    "sk": "Výnimky: chýba alebo nemá očakávaný formát."
+                },
+                {
+                    "code": "invalid_time",
+                    "path": "friday.1",
+                    "params": {
+                        "value": "bad"
+                    },
+                    "en": "Friday, range 2: “bad” is not a valid time; use HH:MM between 00:00 and 24:00.",
+                    "sk": "Piatok, 2. interval: „bad“ nie je platný čas; použite HH:MM od 00:00 do 24:00."
+                }
+            ]
+        },
+        {
+            "input": "{\"monday\":[\"09:00-12:00\",\"11:00-13:00\"],\"exceptions\":{\"2026-12-24\":[\"10:00-12:00\",\"11:00-13:00\"]}}",
+            "merge": true,
+            "valid": true,
+            "data": {
+                "timezone": null,
+                "label": null,
+                "schedules": [
+                    {
+                        "id": null,
+                        "label": null,
+                        "priority": 0,
+                        "window": null,
+                        "week": {
+                            "monday": [
+                                {
+                                    "from": "09:00",
+                                    "to": "13:00",
+                                    "label": null,
+                                    "capacity": null,
+                                    "meta": null
+                                }
+                            ],
+                            "tuesday": [],
+                            "wednesday": [],
+                            "thursday": [],
+                            "friday": [],
+                            "saturday": [],
+                            "sunday": []
+                        },
+                        "meta": null
+                    }
+                ],
+                "exceptions": [
+                    {
+                        "id": null,
+                        "from": "2026-12-24",
+                        "until": "2026-12-24",
+                        "recurrence": "none",
+                        "ranges": [
+                            {
+                                "from": "10:00",
+                                "to": "13:00",
+                                "label": null,
+                                "capacity": null,
+                                "meta": null
+                            }
+                        ],
+                        "label": null,
+                        "meta": null
+                    }
+                ],
+                "meta": null
+            },
+            "violations": []
+        }
+    ],
+    "path_labels": [
+        [
+            "",
+            "Opening hours",
+            "Otváracie hodiny"
+        ],
+        [
+            "timezone",
+            "Time zone",
+            "Časové pásmo"
+        ],
+        [
+            "label",
+            "Label",
+            "Popis"
+        ],
+        [
+            "meta",
+            "Metadata",
+            "Metadáta"
+        ],
+        [
+            "key",
+            "Calendar key",
+            "Kľúč kalendára"
+        ],
+        [
+            "revision",
+            "Revision",
+            "Revízia"
+        ],
+        [
+            "filters",
+            "Filters",
+            "Filtre"
+        ],
+        [
+            "week",
+            "Weekly hours",
+            "Týždenné hodiny"
+        ],
+        [
+            "schedules",
+            "Schedules",
+            "Rozvrhy"
+        ],
+        [
+            "exceptions",
+            "Exceptions",
+            "Výnimky"
+        ],
+        [
+            "week.wednesday",
+            "Wednesday",
+            "Streda"
+        ],
+        [
+            "week.wed.0",
+            "Wednesday, range 1",
+            "Streda, 1. interval"
+        ],
+        [
+            "week.3.1.to",
+            "Wednesday, range 2 (end time)",
+            "Streda, 2. interval (čas konca)"
+        ],
+        [
+            "week.funday",
+            "Weekly hours",
+            "Týždenné hodiny"
+        ],
+        [
+            "week.monday.0.from",
+            "Monday, range 1 (start time)",
+            "Pondelok, 1. interval (čas začiatku)"
+        ],
+        [
+            "week.monday.0.capacity",
+            "Monday, range 1 (capacity)",
+            "Pondelok, 1. interval (kapacita)"
+        ],
+        [
+            "week.monday.0.label",
+            "Monday, range 1 (label)",
+            "Pondelok, 1. interval (popis)"
+        ],
+        [
+            "week.monday.0.meta",
+            "Monday, range 1 (metadata)",
+            "Pondelok, 1. interval (metadáta)"
+        ],
+        [
+            "week.monday.x",
+            "week.monday.x",
+            "week.monday.x"
+        ],
+        [
+            "schedules.1",
+            "Schedule 2",
+            "Rozvrh 2"
+        ],
+        [
+            "schedules.1.week",
+            "Schedule 2 (weekly hours)",
+            "Rozvrh 2 (týždenné hodiny)"
+        ],
+        [
+            "schedules.1.week.monday.0.to",
+            "Schedule 2, Monday, range 1 (end time)",
+            "Rozvrh 2, Pondelok, 1. interval (čas konca)"
+        ],
+        [
+            "schedules.0.window",
+            "Schedule 1 (validity period)",
+            "Rozvrh 1 (obdobie platnosti)"
+        ],
+        [
+            "schedules.0.window.from",
+            "Schedule 1 (valid from)",
+            "Rozvrh 1 (platnosť od)"
+        ],
+        [
+            "schedules.0.window.until",
+            "Schedule 1 (valid until)",
+            "Rozvrh 1 (platnosť do)"
+        ],
+        [
+            "schedules.0.window.recurrence",
+            "Schedule 1 (recurrence)",
+            "Rozvrh 1 (opakovanie)"
+        ],
+        [
+            "schedules.0.priority",
+            "Schedule 1 (priority)",
+            "Rozvrh 1 (priorita)"
+        ],
+        [
+            "schedules.0.id",
+            "Schedule 1 (ID)",
+            "Rozvrh 1 (ID)"
+        ],
+        [
+            "schedules.0.label",
+            "Schedule 1 (label)",
+            "Rozvrh 1 (popis)"
+        ],
+        [
+            "schedules.0.meta",
+            "Schedule 1 (metadata)",
+            "Rozvrh 1 (metadáta)"
+        ],
+        [
+            "schedules.0.week.funday",
+            "Schedule 1 (weekly hours)",
+            "Rozvrh 1 (týždenné hodiny)"
+        ],
+        [
+            "schedules.x",
+            "schedules.x",
+            "schedules.x"
+        ],
+        [
+            "schedules.0.bogus",
+            "schedules.0.bogus",
+            "schedules.0.bogus"
+        ],
+        [
+            "exceptions.0",
+            "Exception 1",
+            "Výnimka 1"
+        ],
+        [
+            "exceptions.0.date",
+            "Exception 1 (date)",
+            "Výnimka 1 (dátum)"
+        ],
+        [
+            "exceptions.0.from",
+            "Exception 1 (start date)",
+            "Výnimka 1 (dátum začiatku)"
+        ],
+        [
+            "exceptions.0.until",
+            "Exception 1 (end date)",
+            "Výnimka 1 (dátum konca)"
+        ],
+        [
+            "exceptions.0.ranges",
+            "Exception 1 (hours)",
+            "Výnimka 1 (otváracie časy)"
+        ],
+        [
+            "exceptions.0.ranges.1",
+            "Exception 1, range 2",
+            "Výnimka 1, 2. interval"
+        ],
+        [
+            "exceptions.0.ranges.1.to",
+            "Exception 1, range 2 (end time)",
+            "Výnimka 1, 2. interval (čas konca)"
+        ],
+        [
+            "exceptions.0.recurrence",
+            "Exception 1 (recurrence)",
+            "Výnimka 1 (opakovanie)"
+        ],
+        [
+            "exceptions.2026-12-24",
+            "Exception 2026-12-24",
+            "Výnimka 2026-12-24"
+        ],
+        [
+            "exceptions.2026-12-24.0",
+            "Exception 2026-12-24, range 1",
+            "Výnimka 2026-12-24, 1. interval"
+        ],
+        [
+            "exceptions.2026-12-01 to 2026-12-30.from",
+            "Exception 2026-12-01 to 2026-12-30 (start date)",
+            "Výnimka 2026-12-01 to 2026-12-30 (dátum začiatku)"
+        ],
+        [
+            "exceptions.12-25.1",
+            "Exception 12-25, range 2",
+            "Výnimka 12-25, 2. interval"
+        ],
+        [
+            "monday",
+            "Monday",
+            "Pondelok"
+        ],
+        [
+            "mon.0",
+            "Monday, range 1",
+            "Pondelok, 1. interval"
+        ],
+        [
+            "fri.2",
+            "Friday, range 3",
+            "Piatok, 3. interval"
+        ],
+        [
+            "holiday",
+            "Opening hours",
+            "Otváracie hodiny"
+        ],
+        [
+            "holiday.0",
+            "holiday.0",
+            "holiday.0"
+        ],
+        [
+            "unknown.key.path",
+            "unknown.key.path",
+            "unknown.key.path"
+        ],
+        [
+            "week.monday.0.from.extra",
+            "week.monday.0.from.extra",
+            "week.monday.0.from.extra"
+        ],
+        [
+            "exceptions.0.ranges.1.bogus",
+            "exceptions.0.ranges.1.bogus",
+            "exceptions.0.ranges.1.bogus"
+        ]
+    ],
+    "ranges": [
+        {
+            "input": "09:00-12:00",
+            "range": {
+                "from": "09:00",
+                "to": "12:00",
+                "label": null,
+                "capacity": null,
+                "meta": null
+            },
+            "violations": [],
+            "subjects": []
+        },
+        {
+            "input": "12:00-12:00",
+            "range": null,
+            "violations": [
+                {
+                    "code": "empty_range",
+                    "path": "lunch",
+                    "params": {
+                        "value": "12:00-12:00"
+                    },
+                    "en": "Opening hours: 12:00-12:00 is empty; it starts and ends at the same time.",
+                    "sk": "Otváracie hodiny: 12:00-12:00 je prázdny interval; začína a končí v rovnakom čase."
+                }
+            ],
+            "subjects": [
+                "Lunch: 12:00-12:00 is empty; it starts and ends at the same time."
+            ]
+        },
+        {
+            "input": "25:00-26:00",
+            "range": null,
+            "violations": [
+                {
+                    "code": "invalid_time",
+                    "path": "lunch",
+                    "params": {
+                        "value": "25:00"
+                    },
+                    "en": "Opening hours: “25:00” is not a valid time; use HH:MM between 00:00 and 24:00.",
+                    "sk": "Otváracie hodiny: „25:00“ nie je platný čas; použite HH:MM od 00:00 do 24:00."
+                }
+            ],
+            "subjects": [
+                "Lunch: “25:00” is not a valid time; use HH:MM between 00:00 and 24:00."
+            ]
+        },
+        {
+            "input": {
+                "from": "09:00",
+                "to": "24:00",
+                "label": "Lunch",
+                "capacity": 4
+            },
+            "range": {
+                "from": "09:00",
+                "to": "24:00",
+                "label": "Lunch",
+                "capacity": 4,
+                "meta": null
+            },
+            "violations": [],
+            "subjects": []
+        },
+        {
+            "input": {
+                "from": "09:00"
+            },
+            "range": null,
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "lunch.to",
+                    "params": [],
+                    "en": "lunch.to: missing or not in the expected format.",
+                    "sk": "lunch.to: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "subjects": [
+                "Lunch (end time): missing or not in the expected format."
+            ]
+        },
+        {
+            "input": {
+                "from": "09:00",
+                "to": "10:00",
+                "capacity": 9999
+            },
+            "range": null,
+            "violations": [
+                {
+                    "code": "invalid_capacity",
+                    "path": "lunch.capacity",
+                    "params": {
+                        "min": 1,
+                        "max": 1000
+                    },
+                    "en": "lunch.capacity: must be a whole number between 1 and 1000.",
+                    "sk": "lunch.capacity: musí byť celé číslo od 1 do 1000."
+                }
+            ],
+            "subjects": [
+                "Lunch (capacity): must be a whole number between 1 and 1000."
+            ]
+        },
+        {
+            "input": {
+                "from": "09:00",
+                "to": "10:00",
+                "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            "range": {
+                "from": "09:00",
+                "to": "10:00",
+                "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "capacity": null,
+                "meta": null
+            },
+            "violations": [
+                {
+                    "code": "label_too_long",
+                    "path": "lunch.label",
+                    "params": {
+                        "max": 191
+                    },
+                    "en": "lunch.label: may not be longer than 191 characters.",
+                    "sk": "lunch.label: môže mať najviac 191 znakov."
+                }
+            ],
+            "subjects": [
+                "Lunch (label): may not be longer than 191 characters."
+            ]
+        },
+        {
+            "input": 17,
+            "range": null,
+            "violations": [
+                {
+                    "code": "invalid_structure",
+                    "path": "lunch",
+                    "params": [],
+                    "en": "Opening hours: missing or not in the expected format.",
+                    "sk": "Otváracie hodiny: chýba alebo nemá očakávaný formát."
+                }
+            ],
+            "subjects": [
+                "Lunch: missing or not in the expected format."
+            ]
+        }
+    ]
+}

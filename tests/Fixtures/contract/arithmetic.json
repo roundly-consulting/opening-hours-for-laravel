@@ -1,0 +1,771 @@
+{
+    "calendar": {
+        "timezone": null,
+        "label": null,
+        "schedules": [
+            {
+                "id": null,
+                "label": null,
+                "priority": 0,
+                "window": null,
+                "week": {
+                    "monday": [
+                        {
+                            "from": "09:00",
+                            "to": "17:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "tuesday": [
+                        {
+                            "from": "09:00",
+                            "to": "17:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "wednesday": [
+                        {
+                            "from": "09:00",
+                            "to": "17:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "thursday": [
+                        {
+                            "from": "09:00",
+                            "to": "17:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "friday": [
+                        {
+                            "from": "09:00",
+                            "to": "17:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "saturday": [],
+                    "sunday": []
+                },
+                "meta": null
+            },
+            {
+                "id": null,
+                "label": "Summer",
+                "priority": 1,
+                "window": {
+                    "from": "07-01",
+                    "until": "08-31",
+                    "recurrence": "yearly"
+                },
+                "week": {
+                    "monday": [
+                        {
+                            "from": "08:00",
+                            "to": "12:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "tuesday": [],
+                    "wednesday": [],
+                    "thursday": [],
+                    "friday": [],
+                    "saturday": [
+                        {
+                            "from": "22:00",
+                            "to": "02:00",
+                            "label": null,
+                            "capacity": null,
+                            "meta": null
+                        }
+                    ],
+                    "sunday": []
+                },
+                "meta": null
+            }
+        ],
+        "exceptions": [
+            {
+                "id": null,
+                "from": "2026-04-06",
+                "until": "2026-04-06",
+                "recurrence": "none",
+                "ranges": [],
+                "label": "Easter Monday",
+                "meta": null
+            },
+            {
+                "id": null,
+                "from": "12-25",
+                "until": "12-25",
+                "recurrence": "yearly",
+                "ranges": [],
+                "label": "Christmas",
+                "meta": null
+            },
+            {
+                "id": null,
+                "from": "2026-12-24",
+                "until": "2026-12-26",
+                "recurrence": "none",
+                "ranges": [
+                    {
+                        "from": "10:00",
+                        "to": "12:00",
+                        "label": null,
+                        "capacity": null,
+                        "meta": null
+                    }
+                ],
+                "label": "Holidays",
+                "meta": null
+            },
+            {
+                "id": null,
+                "from": "2026-03-28",
+                "until": "2026-03-28",
+                "recurrence": "none",
+                "ranges": [
+                    {
+                        "from": "01:30",
+                        "to": "03:30",
+                        "label": null,
+                        "capacity": null,
+                        "meta": null
+                    }
+                ],
+                "label": "Night shift",
+                "meta": null
+            }
+        ],
+        "meta": null
+    },
+    "add_open_days": [
+        [
+            "2026-03-27 15:00",
+            1,
+            "2026-03-28T15:00:00+01:00"
+        ],
+        [
+            "2026-03-28 02:30",
+            1,
+            "2026-03-30T02:30:00+02:00"
+        ],
+        [
+            "2026-03-29 02:30",
+            1,
+            "2026-03-30T03:30:00+02:00"
+        ],
+        [
+            "2026-10-24 02:30",
+            1,
+            "2026-10-26T02:30:00+01:00"
+        ],
+        [
+            "2026-12-23 23:30",
+            1,
+            "2026-12-24T23:30:00+01:00"
+        ],
+        [
+            "2026-03-27 15:00",
+            2,
+            "2026-03-30T15:00:00+02:00"
+        ],
+        [
+            "2026-03-28 02:30",
+            2,
+            "2026-03-31T02:30:00+02:00"
+        ],
+        [
+            "2026-03-29 02:30",
+            2,
+            "2026-03-31T03:30:00+02:00"
+        ],
+        [
+            "2026-10-24 02:30",
+            2,
+            "2026-10-27T02:30:00+01:00"
+        ],
+        [
+            "2026-12-23 23:30",
+            2,
+            "2026-12-25T23:30:00+01:00"
+        ],
+        [
+            "2026-03-27 15:00",
+            3,
+            "2026-03-31T15:00:00+02:00"
+        ],
+        [
+            "2026-03-28 02:30",
+            3,
+            "2026-04-01T02:30:00+02:00"
+        ],
+        [
+            "2026-03-29 02:30",
+            3,
+            "2026-04-01T03:30:00+02:00"
+        ],
+        [
+            "2026-10-24 02:30",
+            3,
+            "2026-10-28T02:30:00+01:00"
+        ],
+        [
+            "2026-12-23 23:30",
+            3,
+            "2026-12-26T23:30:00+01:00"
+        ],
+        [
+            "2026-03-27 15:00",
+            10,
+            "2026-04-10T15:00:00+02:00"
+        ],
+        [
+            "2026-03-28 02:30",
+            10,
+            "2026-04-13T02:30:00+02:00"
+        ],
+        [
+            "2026-03-29 02:30",
+            10,
+            "2026-04-13T03:30:00+02:00"
+        ],
+        [
+            "2026-10-24 02:30",
+            10,
+            "2026-11-06T02:30:00+01:00"
+        ],
+        [
+            "2026-12-23 23:30",
+            10,
+            "2027-01-05T23:30:00+01:00"
+        ],
+        [
+            "2026-03-27 15:00",
+            40,
+            "2026-05-22T15:00:00+02:00"
+        ],
+        [
+            "2026-03-28 02:30",
+            40,
+            "2026-05-25T02:30:00+02:00"
+        ],
+        [
+            "2026-03-29 02:30",
+            40,
+            "2026-05-25T03:30:00+02:00"
+        ],
+        [
+            "2026-10-24 02:30",
+            40,
+            "2026-12-18T02:30:00+01:00"
+        ],
+        [
+            "2026-12-23 23:30",
+            40,
+            "2027-02-16T23:30:00+01:00"
+        ]
+    ],
+    "add_open_time": [
+        [
+            "2026-03-27 16:00",
+            60,
+            "2026-03-27T16:01:00+01:00"
+        ],
+        [
+            "2026-03-27 17:00",
+            60,
+            "2026-03-28T01:31:00+01:00"
+        ],
+        [
+            "2026-07-04 23:00",
+            60,
+            "2026-07-04T23:01:00+02:00"
+        ],
+        [
+            "2026-12-24 11:30",
+            60,
+            "2026-12-24T11:31:00+01:00"
+        ],
+        [
+            "2026-03-27 16:00",
+            3600,
+            "2026-03-27T17:00:00+01:00"
+        ],
+        [
+            "2026-03-27 17:00",
+            3600,
+            "2026-03-28T02:30:00+01:00"
+        ],
+        [
+            "2026-07-04 23:00",
+            3600,
+            "2026-07-05T00:00:00+02:00"
+        ],
+        [
+            "2026-12-24 11:30",
+            3600,
+            "2026-12-25T10:30:00+01:00"
+        ],
+        [
+            "2026-03-27 16:00",
+            28800,
+            "2026-03-30T14:00:00+02:00"
+        ],
+        [
+            "2026-03-27 17:00",
+            28800,
+            "2026-03-30T15:00:00+02:00"
+        ],
+        [
+            "2026-07-04 23:00",
+            28800,
+            "2026-07-11T23:00:00+02:00"
+        ],
+        [
+            "2026-12-24 11:30",
+            28800,
+            "2026-12-28T12:30:00+01:00"
+        ],
+        [
+            "2026-03-27 16:00",
+            108000,
+            "2026-04-02T12:00:00+02:00"
+        ],
+        [
+            "2026-03-27 17:00",
+            108000,
+            "2026-04-02T13:00:00+02:00"
+        ],
+        [
+            "2026-07-04 23:00",
+            108000,
+            "2026-07-27T11:00:00+02:00"
+        ],
+        [
+            "2026-12-24 11:30",
+            108000,
+            "2026-12-31T10:30:00+01:00"
+        ]
+    ],
+    "zero": [
+        "2026-03-27T15:00:00+01:00",
+        "2026-03-27T15:00:00+01:00"
+    ],
+    "never_open": "The calendar has not enough open time within 366 days of the start (opening-hours.search_days).",
+    "regular_closing_days": [
+        "saturday",
+        "sunday"
+    ],
+    "regular_closing_days_summer": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "sunday"
+    ],
+    "exceptional_closing_dates": [
+        "2026-04-06"
+    ],
+    "exceptions_between": [
+        {
+            "date": "2026-12-24",
+            "weekday": "thursday",
+            "weekday_label": "Thursday",
+            "closed": false,
+            "all_day": false,
+            "source": "exception",
+            "label": "Holidays",
+            "ranges": [
+                {
+                    "from": "10:00",
+                    "to": "12:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "10:00–12:00"
+        },
+        {
+            "date": "2026-12-25",
+            "weekday": "friday",
+            "weekday_label": "Friday",
+            "closed": false,
+            "all_day": false,
+            "source": "exception",
+            "label": "Holidays",
+            "ranges": [
+                {
+                    "from": "10:00",
+                    "to": "12:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "10:00–12:00"
+        },
+        {
+            "date": "2026-12-26",
+            "weekday": "saturday",
+            "weekday_label": "Saturday",
+            "closed": false,
+            "all_day": false,
+            "source": "exception",
+            "label": "Holidays",
+            "ranges": [
+                {
+                    "from": "10:00",
+                    "to": "12:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "10:00–12:00"
+        }
+    ],
+    "for_week_of": [
+        "2026-07-06",
+        "2026-07-07",
+        "2026-07-08",
+        "2026-07-09",
+        "2026-07-10",
+        "2026-07-11",
+        "2026-07-12"
+    ],
+    "week": {
+        "monday": {
+            "date": null,
+            "weekday": "monday",
+            "weekday_label": "Monday",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        "tuesday": {
+            "date": null,
+            "weekday": "tuesday",
+            "weekday_label": "Tuesday",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        "wednesday": {
+            "date": null,
+            "weekday": "wednesday",
+            "weekday_label": "Wednesday",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        "thursday": {
+            "date": null,
+            "weekday": "thursday",
+            "weekday_label": "Thursday",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        "friday": {
+            "date": null,
+            "weekday": "friday",
+            "weekday_label": "Friday",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        "saturday": {
+            "date": null,
+            "weekday": "saturday",
+            "weekday_label": "Saturday",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [],
+            "text": "Closed"
+        },
+        "sunday": {
+            "date": null,
+            "weekday": "sunday",
+            "weekday_label": "Sunday",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": null,
+            "ranges": [],
+            "text": "Closed"
+        }
+    },
+    "week_summer": {
+        "monday": {
+            "date": null,
+            "weekday": "monday",
+            "weekday_label": "Pondelok",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [
+                {
+                    "from": "08:00",
+                    "to": "12:00",
+                    "label": null,
+                    "capacity": null,
+                    "meta": null
+                }
+            ],
+            "text": "08:00–12:00",
+            "meta": null
+        },
+        "tuesday": {
+            "date": null,
+            "weekday": "tuesday",
+            "weekday_label": "Utorok",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [],
+            "text": "Zatvorené",
+            "meta": null
+        },
+        "wednesday": {
+            "date": null,
+            "weekday": "wednesday",
+            "weekday_label": "Streda",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [],
+            "text": "Zatvorené",
+            "meta": null
+        },
+        "thursday": {
+            "date": null,
+            "weekday": "thursday",
+            "weekday_label": "Štvrtok",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [],
+            "text": "Zatvorené",
+            "meta": null
+        },
+        "friday": {
+            "date": null,
+            "weekday": "friday",
+            "weekday_label": "Piatok",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [],
+            "text": "Zatvorené",
+            "meta": null
+        },
+        "saturday": {
+            "date": null,
+            "weekday": "saturday",
+            "weekday_label": "Sobota",
+            "closed": false,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [
+                {
+                    "from": "22:00",
+                    "to": "02:00",
+                    "label": null,
+                    "capacity": null,
+                    "meta": null
+                }
+            ],
+            "text": "22:00–02:00",
+            "meta": null
+        },
+        "sunday": {
+            "date": null,
+            "weekday": "sunday",
+            "weekday_label": "Nedeľa",
+            "closed": true,
+            "all_day": false,
+            "source": "schedule",
+            "label": "Summer",
+            "ranges": [],
+            "text": "Zatvorené",
+            "meta": null
+        }
+    },
+    "grouped": [
+        {
+            "days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+            ],
+            "label": "Mon–Fri",
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        {
+            "days": [
+                "saturday",
+                "sunday"
+            ],
+            "label": "Sat–Sun",
+            "ranges": [],
+            "text": "Closed"
+        }
+    ],
+    "grouped_any": [
+        {
+            "days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+            ],
+            "label": "Po–Pi",
+            "ranges": [
+                {
+                    "from": "09:00",
+                    "to": "17:00",
+                    "label": null,
+                    "capacity": null
+                }
+            ],
+            "text": "09:00–17:00"
+        },
+        {
+            "days": [
+                "saturday",
+                "sunday"
+            ],
+            "label": "So–Ne",
+            "ranges": [],
+            "text": "Zatvorené"
+        }
+    ],
+    "structured_data": "[{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Monday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Tuesday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Wednesday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Thursday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Friday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"opens\":\"00:00\",\"closes\":\"00:00\",\"validFrom\":\"2026-04-06\",\"validThrough\":\"2026-04-06\"},{\"@type\":\"OpeningHoursSpecification\",\"opens\":\"01:30\",\"closes\":\"03:30\",\"validFrom\":\"2026-03-28\",\"validThrough\":\"2026-03-28\"}]",
+    "structured_data_summer": "[{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Monday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Tuesday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Wednesday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Thursday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":\"https://schema.org/Friday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},{\"@type\":\"OpeningHoursSpecification\",\"opens\":\"10:00\",\"closes\":\"12:00\",\"validFrom\":\"2026-12-24\",\"validThrough\":\"2026-12-26\"}]",
+    "easter": [
+        "1900-04-15",
+        "1907-03-31",
+        "1914-04-12",
+        "1921-03-27",
+        "1928-04-08",
+        "1935-04-21",
+        "1942-04-05",
+        "1949-04-17",
+        "1956-04-01",
+        "1963-04-14",
+        "1970-03-29",
+        "1977-04-10",
+        "1984-04-22",
+        "1991-03-31",
+        "1998-04-12",
+        "2005-03-27",
+        "2012-04-08",
+        "2019-04-21",
+        "2026-04-05",
+        "2033-04-17",
+        "2040-04-01",
+        "2047-04-14",
+        "2054-03-29",
+        "2061-04-10",
+        "2068-04-22",
+        "2075-04-07",
+        "2082-04-19",
+        "2089-04-03",
+        "2096-04-15",
+        "2103-03-25",
+        "2110-04-06",
+        "2117-04-18",
+        "2124-04-02",
+        "2131-04-15",
+        "2138-03-30",
+        "2145-04-11",
+        "2152-04-23",
+        "2159-04-08",
+        "2166-04-20",
+        "2173-04-04",
+        "2180-04-16",
+        "2187-03-25",
+        "2194-04-06"
+    ]
+}
