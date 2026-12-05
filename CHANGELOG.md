@@ -6,6 +6,14 @@ All notable changes to `opening-hours-for-laravel` are documented in this file. 
 
 ## Unreleased
 
+### Fixed
+
+- A stored booking outside the 1900–2200 input range (a `9999-12-31` "blocked forever" end, a `1000-01-01` start)
+  stays busy instead of failing every availability query that overlaps it.
+- The `$searchDays` argument of `nextOpen()`, `nextClose()`, `nextPeriod()`, `previousOpen()` and `previousClose()` is
+  capped at 3660 days, the `search_days` maximum; a huge value forwarded from a request no longer scans for hours or
+  throws a `TypeError`.
+
 ## 2.1.0 - 2026-11-08
 
 ### Added

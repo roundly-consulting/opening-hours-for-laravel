@@ -252,12 +252,18 @@ final class EloquentBusyPeriodProvider implements BusyPeriodProvider
             return CarbonImmutable::parse($value)->getTimestamp();
         }
 
-        if (preg_match('/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/', $value, $m) !== 1) {
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/', $value, $m) !== 1) {
             return null;
         }
 
-        $minute = (int) $m[2] * 60 + (int) $m[3];
+        // A stored value spans the full civil range (a `9999-12-31` "blocked forever" end, a
+        // MySQL `1000-01-01` start): only input dates are held to 1900–2200.
+        if (! checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return null;
+        }
 
-        return $clock->boundary(LocalDate::fromString($m[1]), $minute) + (int) ($m[4] ?? 0);
+        $minute = (int) $m[4] * 60 + (int) $m[5];
+
+        return $clock->boundary(new LocalDate((int) $m[1], (int) $m[2], (int) $m[3]), $minute) + (int) ($m[6] ?? 0);
     }
 }

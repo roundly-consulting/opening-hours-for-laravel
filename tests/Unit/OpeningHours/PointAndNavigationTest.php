@@ -250,3 +250,23 @@ it('describes one run the same way whatever instant inside it is asked', functio
     expect($mixed->currentPeriod(at('2026-10-05 10:00'))?->source)->toBe(DaySource::Exception)
         ->and($mixed->currentPeriod(at('2026-10-03 10:00'))?->source)->toBe(DaySource::Exception);
 });
+
+it('caps a caller-supplied search window at the configured maximum', function (): void {
+    // An unclamped window scanned up to PHP_INT_MAX days (or threw past it) on a calendar with
+    // no opening ahead or behind.
+    $empty = OpeningHours::empty();
+    $started = microtime(true);
+
+    expect($empty->nextOpen(at('2026-01-01 00:00'), PHP_INT_MAX))->toBeNull()
+        ->and($empty->nextClose(at('2026-01-01 00:00'), PHP_INT_MAX))->toBeNull()
+        ->and($empty->nextPeriod(at('2026-01-01 00:00'), 1_000_000_000))->toBeNull()
+        ->and($empty->previousOpen(at('2026-01-01 00:00'), PHP_INT_MAX))->toBeNull()
+        ->and($empty->previousClose(at('2026-01-01 00:00'), PHP_INT_MAX))->toBeNull()
+        ->and(microtime(true) - $started)->toBeLessThan(30.0);
+
+    // Openings past the cap are out of reach, as they are past a configured window.
+    $far = hours(['exceptions' => [['date' => '2040-01-01', 'ranges' => ['09:00-17:00']]]]);
+
+    expect($far->nextOpen(at('2026-01-01 00:00'), PHP_INT_MAX))->toBeNull()
+        ->and($far->nextOpen(at('2036-01-01 00:00'), PHP_INT_MAX)?->format('Y-m-d H:i'))->toBe('2040-01-01 09:00');
+});

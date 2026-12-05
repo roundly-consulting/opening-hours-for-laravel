@@ -19,6 +19,12 @@ use RoundlyConsulting\OpeningHours\ValueObjects\LocalDate;
  */
 final class PeriodTimeline
 {
+    /**
+     * The widest scan a caller can ask for: the `search_days` maximum. A wider window (a
+     * query parameter forwarded as is) would scan for hours, or overflow past PHP_INT_MAX.
+     */
+    public const int MAX_SCAN_DAYS = 3660;
+
     public const int MEMO_SIZE = 512;
 
     /** @var array<int, array{DayPlan, list<RawPeriod>}> */
@@ -81,6 +87,7 @@ final class PeriodTimeline
      */
     public function forward(int $from, int $limitDays): Generator
     {
+        $limitDays = min($limitDays, self::MAX_SCAN_DAYS);
         // Two days back: an overnight range reaches the next day, or past a skipped one
         // (Pacific/Apia 2011-12-30) the day after it.
         $firstDay = $this->clock->localEpochDay($from) - 2;
@@ -122,7 +129,7 @@ final class PeriodTimeline
      */
     public function forwardEdge(int $from, int $limitDays): int
     {
-        return $this->clock->boundaryAt($this->clock->localEpochDay($from) + $limitDays + 1, 0);
+        return $this->clock->boundaryAt($this->clock->localEpochDay($from) + min($limitDays, self::MAX_SCAN_DAYS) + 1, 0);
     }
 
     /**
@@ -133,6 +140,7 @@ final class PeriodTimeline
      */
     public function backward(int $from, int $limitDays): Generator
     {
+        $limitDays = min($limitDays, self::MAX_SCAN_DAYS);
         $highDay = $this->clock->localEpochDay($from);
         $lastYieldedStart = PHP_INT_MAX;
         $window = min(7, $limitDays);

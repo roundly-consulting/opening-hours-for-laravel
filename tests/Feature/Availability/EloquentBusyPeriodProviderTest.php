@@ -131,3 +131,17 @@ it('derives the lookback from the default duration when there is no duration col
 
     expect(busyBetween(bookings()->defaultDuration(300), '2026-09-30T14:00:00+00:00', '2026-09-30T14:30:00+00:00'))->toBe([['10:00', '15:00', 1]]);
 });
+
+it('keeps a booking stored outside the 1900–2200 input range busy', function (): void {
+    // A "blocked forever" sentinel end and a MySQL zero-ish start used to throw while reading.
+    Booking::query()->insert([
+        ['starts_at' => '2026-01-01 00:00:00', 'ends_at' => '9999-12-31 23:59:59', 'duration_minutes' => null, 'seats' => null, 'status' => 'confirmed'],
+        ['starts_at' => '1000-01-01 00:00:00', 'ends_at' => '2026-07-01 00:00:00', 'duration_minutes' => null, 'seats' => null, 'status' => 'confirmed'],
+    ]);
+
+    $availability = hours(['week' => array_fill_keys(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'], ['00:00-24:00'])])
+        ->availability()->at(at('2026-05-01 12:00'))->withBusyPeriods(bookings());
+
+    expect($availability->isAvailable(iso('2026-06-01T10:00:00+00:00'), iso('2026-06-01T11:00:00+00:00')))->toBeFalse()
+        ->and($availability->isAvailable(iso('2026-08-01T10:00:00+00:00'), iso('2026-08-01T11:00:00+00:00')))->toBeFalse();
+});
