@@ -6,6 +6,8 @@ All notable changes to `opening-hours-for-laravel` are documented in this file. 
 
 ## Unreleased
 
+## 2.1.1 - 2026-12-16
+
 ### Fixed
 
 - A stored booking outside the 1900–2200 input range (a `9999-12-31` "blocked forever" end, a `1000-01-01` start)
